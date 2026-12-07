@@ -1,9 +1,11 @@
 <?php 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
 // Incluir el encabezado global de la aplicación
 // include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; 
 include __DIR__ . '/public/public/componentes/header.php';
 ?>
-<link rel="stylesheet" href="/css/index.css">
+<link rel="stylesheet" href="<?= $base ?>/css/index.css">
 
 <header class="header">
     <div class="circulo"></div>
@@ -14,7 +16,7 @@ include __DIR__ . '/public/public/componentes/header.php';
     </div>
     <div class="cont-img">
         <picture>
-            <img src="/css/recursos/img/panel-1.v3.png" alt="Módulo solar Necotracking">
+            <img src="<?= $base ?>/css/recursos/img/panel-1.v3.png" alt="Módulo solar Necotracking">
         </picture>
     </div>
 </header>
@@ -32,7 +34,7 @@ include __DIR__ . '/public/public/componentes/header.php';
     </div>
     <div class="contenedor-informacion">
         <div class="cont-img">
-            <img src="/css/recursos/img/panel-2.png" alt="Panel solar en monitoreo">
+            <img src="<?= $base ?>/css/recursos/img/panel-2.png" alt="Panel solar en monitoreo">
         </div>
         <div class="informacion-especifica">
             <p class="color-primario nulshock">NecoTracking es un sistema inteligente que permite monitorear en tiempo
@@ -44,7 +46,7 @@ include __DIR__ . '/public/public/componentes/header.php';
                 innecesarios.
                 Nuestro objetivo es acercar soluciones accesibles que acompañen la transición hacia un consumo
                 energético más responsable y sustentable.</p>
-            <a href="/public/public/tienda.php" class="btn primario">
+            <a href="<?= $base ?>/public/public/tienda.php" class="btn primario">
                 <iconify-icon icon="famicons:bag" class="color-blanco icon-h6"></iconify-icon>
                 <span class="negrita-swiss color-blanco">Comprar</span>
             </a>
@@ -60,7 +62,7 @@ include __DIR__ . '/public/public/componentes/header.php';
     <div class="contenedor-informacion">
 
         <div class="cont-img">
-            <img src="/css/recursos/img/panel-3.png" alt="Sensores de monitoreo de paneles">
+            <img src="<?= $base ?>/css/recursos/img/panel-3.png" alt="Sensores de monitoreo de paneles">
         </div>
 
         <div class="informacion">
@@ -72,7 +74,7 @@ include __DIR__ . '/public/public/componentes/header.php';
                     Cuando ocurre una anomalía como una caída de energía, sobrecalentamiento o desconexión el sistema
                     genera una alerta inmediata por correo electrónico.
                     Esto permite actuar rápido y evitar daños mayores en la instalación solar.</p>
-                <a href="/public/public/funcionamiento.php" class="btn secundario">
+                <a href="<?= $base ?>/public/public/funcionamiento.php" class="btn secundario">
                     <span class="negrita-swiss color-blanco">Ver funcionamiento</span>
                 </a>
             </div>
@@ -117,9 +119,9 @@ include __DIR__ . '/public/public/componentes/header.php';
                 con su propia energía, promoviendo un futuro más sustentable y moderno para la ciudad.</p>
         </div>
         <div class="cont-img">
-            <img class="borde-redondeado" src="/css/recursos/img/vista-aerea-de-necochea.webp" alt="Vista aérea de Necochea">
+            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/vista-aerea-de-necochea.webp" alt="Vista aérea de Necochea">
         </div>
     </div>
 </section>
 
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/public/public/componentes/footer.php'; ?>

@@ -1,8 +1,10 @@
 <?php
 /*Este script es la vista de historial de pedidos del usuario (mis-pedidos.php). Se encarga de verificar que el usuario esté autenticado, realizar una consulta a la base de datos para recuperar todas las ventas asociadas a su cuenta y renderizarlas en tarjetas dinámicas. Para cada venta registrada, ejecuta una segunda consulta que recupera el desglose detallado de los productos comprados, cantidades, precios e inclusión de servicios opcionales, calculando el subtotal y formateando los importes en moneda local.*/
 // Incluye la conexión a la base de datos y la gestión de la sesión
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/public/public/funciones/session.php';
+require_once __DIR__ . '/../../../../conexion.php';
+require_once __DIR__ . '/../../funciones/session.php';
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Comprueba si existe la variable de sesión id_usuario; si no está definida, interrumpe la ejecución
 if (!isset($_SESSION['id_usuario'])) {
@@ -37,7 +39,7 @@ $stmt->close();
 ?>
 
 <!-- Carga de la hoja de estilos específica para la vista de mis pedidos -->
-<link rel="stylesheet" href="/css/mis-pedidos.css">
+<link rel="stylesheet" href="<?= $base ?>/css/mis-pedidos.css">
 
 <div class="contenedor-modulos" style="max-height: 450px; overflow-y: auto;">
     <!-- Comprueba si el usuario cuenta con al menos un pedido registrado -->

@@ -1,22 +1,18 @@
 <?php
 // API de búsqueda/listado de usuarios.
  
-// CAMBIO: hay que iniciar la sesión para poder controlar el acceso (ver más abajo).
+// Iniciar la sesión para poder controlar el acceso.
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
  
 // Se incluye la conexión a la base de datos desde la ruta absoluta del servidor.
 // IMPORTANTE: esta ruta apunta a /PHP/conexion.php, así que debe existir exactamente ahí.
-// CAMBIO (a verificar): los otros archivos del proyecto incluyen '/conexion.php' sin la carpeta /PHP.
-// Confirmá en el hosting cuál es la ruta real y dejá solo una.
-include_once $_SERVER["DOCUMENT_ROOT"] . "/PHP/conexion.php";
+include_once __DIR__ . "/../../../conexion.php";
  
-// CAMBIO: control de acceso. Antes cualquiera que abriera la URL veía nombres y correos de todos los usuarios.
-// AJUSTAR: $ID_ROL_ADMIN debe ser el id_rol del administrador en la tabla `roles`,
-// y hay que confirmar que el login guarde 'id_rol' dentro de $_SESSION['usuario'].
+// Control de acceso. Antes cualquiera que abriera la URL veía nombres y correos de todos los usuarios.
 $ID_ROL_ADMIN = 1;
-if (!isset($_SESSION['usuario']) || ($_SESSION['usuario']['id_rol'] ?? null) != $ID_ROL_ADMIN) {
+if (!isset($_SESSION['id_usuario']) || ($_SESSION['id_rol'] ?? null) != $ID_ROL_ADMIN) {
     http_response_code(403);
     exit();
 }

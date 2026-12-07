@@ -2,7 +2,9 @@
 /*Endpoint de API interna en PHP diseñado para actualizar de forma dinámica la cantidad de un ítem en el carrito de compras mediante AJAX. Recibe los datos enviados desde el cliente en formato JSON (id_producto, incluir_servicio y cantidad), busca el producto correspondiente dentro de la variable de sesión $_SESSION['carrito'] y, si lo encuentra, modifica su cantidad antes de responder con una confirmación json_encode estructurada*/
 
 // Inicia o recupera la sesión del usuario para poder acceder al carrito
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Establece la cabecera de la respuesta indicando que la salida será en formato JSON
 header('Content-Type: application/json');

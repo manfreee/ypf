@@ -1,5 +1,7 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+require_once __DIR__ . '/conexion.php';
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 if (!$conexion) {
     die("Conexión fallida: " . mysqli_connect_error());
@@ -76,7 +78,7 @@ if ($res_semanal && mysqli_num_rows($res_semanal) > 0) {
 <body>
     
     <!-- Botón para ver la tabla en tiempo real -->
-    <form action="/index.php">
+    <form action="<?= $base ?>/index.php">
         <input type="submit" value="Ver tabla en tiempo real" />
     </form>
 

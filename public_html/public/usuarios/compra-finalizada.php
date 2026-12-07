@@ -1,21 +1,27 @@
 <?php 
 /*Procesa y finaliza la compra guardando los datos directamente en la base de datos dentro de una transacción SQL. Se encarga de verificar que el usuario haya iniciado sesión, calcula el total final del pedido (incluyendo envío e impuestos del 21%), registra la venta general en la tabla venta y desglosa cada ítem en la tabla detalle_venta. Una vez guardada la transacción correctamente, vacía el carrito guardado en la sesión y muestra en pantalla un mensaje de confirmación de éxito con opciones para volver al inicio o ir al panel del usuario.*/
 
-// Carga del componente de encabezado y la conexión a la base de datos
-include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Verificar que el usuario esté autenticado en el sistema
 if (!isset($_SESSION['id_usuario'])) {
-    header("Location: /public/public/iniciar-sesion.php");
+    header("Location: " . $base . "/public/public/iniciar-sesion.php");
     exit;
 }
 
 // Redirigir si el carrito está vacío o no existe para evitar procesamiento erroneo
 if (empty($_SESSION['carrito'])) {
-    header("Location: /public/usuarios/configuracion/panel.php");
+    header("Location: " . $base . "/public/public/usuarios/configuracion/panel.php");
     exit;
 }
+
+// Carga del componente de encabezado y la conexión a la base de datos
+include __DIR__ . '/../componentes/header.php';
+include_once(__DIR__ . '/../../../conexion.php');
 
 // Lectura de los datos del usuario y del carrito desde la sesión
 $carrito = $_SESSION['carrito'];
@@ -126,7 +132,7 @@ try {
 ?>
 
 <!-- Enlace al archivo CSS específico para la pantalla de confirmación -->
-<link rel="stylesheet" href="/css/compra-finalizada.css">
+<link rel="stylesheet" href="<?= $base ?>/css/compra-finalizada.css">
 
 <main class="contenedor-compra-finalizada">
     <!-- Tarjeta visual con mensaje de éxito de compra -->
@@ -141,10 +147,10 @@ try {
         
         <!-- Botones de navegación para redirigir al usuario -->
         <div class="contenedor-botones">
-            <a href="/index.php" class="btn btn-primario">
+            <a href="<?= $base ?>/index.php" class="btn btn-primario">
                 <p class="color-blanco pequenio">Volver al inicio</p>
             </a>
-            <a href="/public/usuarios/configuracion/panel.php" class="btn btn-secundario">
+            <a href="<?= $base ?>/public/public/usuarios/configuracion/panel.php" class="btn btn-secundario">
                 <p class="pequenio">Ver mi panel</p>
             </a>
         </div>
@@ -152,4 +158,4 @@ try {
 </main>
 
 <!-- Carga del pie de página global -->
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/../componentes/footer.php'; ?>

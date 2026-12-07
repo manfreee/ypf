@@ -1,16 +1,22 @@
 <?php
 /*Se encarga de validar la sesión del usuario, consultar la base de datos para obtener los precios e imágenes de los productos agregados, calcular subtotales, envío e impuestos (21%), y desplegar la interfaz visual con el listado detallado de ítems o un mensaje de aviso si el carrito está vacío.*/
 
-// Carga de dependencias necesarias: encabezado de la página, funciones auxiliares y conexión a BD
-include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
-include $_SERVER['DOCUMENT_ROOT'] . '/public/public/funciones/agregar-producto.php';
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Verificación de autenticación: Se valida contra 'id_usuario' que coincide con el resto de la app
 if (!isset($_SESSION['id_usuario']) && !isset($_SESSION['usuario'])) {
-    header('Location: /public/public/iniciar-sesion.php');
+    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
     exit();
 }
+
+// Carga de dependencias necesarias: encabezado de la página, funciones auxiliares y conexión a BD
+include __DIR__ . '/../componentes/header.php';
+include __DIR__ . '/../funciones/agregar-producto.php';
+include_once(__DIR__ . '/../../../conexion.php');
 
 // Obtiene los elementos del carrito guardados en la sesión (o asigna un arreglo vacío si no existen)
 $carrito = $_SESSION['carrito'] ?? [];
@@ -51,7 +57,7 @@ $total = $subtotal + $envio + $impuestos; // Cálculo del monto final a pagar
 ?>
 
 <!-- Enlace a los estilos CSS específicos de la vista del carrito -->
-<link rel="stylesheet" href="/css/carrito.css">
+<link rel="stylesheet" href="<?= $base ?>/css/carrito.css">
 
 <main>
     <?php if (!empty($carrito)): ?>
@@ -69,7 +75,7 @@ $total = $subtotal + $envio + $impuestos; // Cálculo del monto final a pagar
                     if (!$producto) continue; // Si el producto ya no existe en la BD, lo omite
 
                     // Ruta relativa de la imagen del producto
-                    $imagen = "/css/recursos/img/productos/" . htmlspecialchars($producto['imagen']);
+                    $imagen = $base . "/css/recursos/img/productos/" . htmlspecialchars($producto['imagen']);
 
                     // Cálculo individual del precio total por ítem (producto x cantidad + servicios adicionales)
                     $precio_total = $producto['precio'] * $item['cantidad'];
@@ -182,5 +188,5 @@ $total = $subtotal + $envio + $impuestos; // Cálculo del monto final a pagar
 </body>
 
 <!-- Carga del JS dinamizador para actualizar cantidades/eventos en tiempo real -->
-<script src="/js/carrito.js"></script>
+<script src="<?= $base ?>/js/carrito.js"></script>
 </html>

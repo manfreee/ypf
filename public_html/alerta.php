@@ -50,7 +50,7 @@ $ubicacion       = isset($data['ubicacion']) ? trim($data['ubicacion']) : "No in
 $fecha_hora      = date("Y-m-d H:i:s");
 
 // Incluir conexión con ruta absoluta
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+require_once __DIR__ . '/conexion.php';
 
 // 1. Buscar módulo y usuario asociado con Prepared Statements
 $sql_mod = "SELECT m.id_usuario, m.nombre AS modulo_nombre, u.nombre AS nombre_usuario, u.email AS email_usuario 

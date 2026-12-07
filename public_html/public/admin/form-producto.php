@@ -2,7 +2,9 @@
     // Se marca este archivo como parte de una API o lógica del backend.
     
     // Se incluye el archivo de conexión a la base de datos.
-    include_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+    include_once __DIR__ . '/../../conexion.php';
+
+    $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
     // Se inicializan variables vacías para reutilizarlas en el formulario.
     // Estas variables guardarán los datos del producto que se va a editar o crear.
@@ -14,7 +16,7 @@
         $conexion->query("DELETE FROM productos WHERE id_producto = " . intval($_GET['id']));
 
         // Después de eliminar, se redirige a la tienda.
-        header("Location: /public/usuarios/tienda.php");
+        header("Location: " . $base . "/public/public/tienda.php");
 
         // Se corta la ejecución para evitar que el resto del código siga.
         exit();
@@ -51,7 +53,7 @@
         }
 
         // Luego de guardar, redirige a la página de la tienda.
-        header("Location: tienda.php");
+        header("Location: " . $base . "/public/public/tienda.php");
 
         // Detiene la ejecución para no seguir mostrando contenido.
         exit();
@@ -63,6 +65,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Formulario Simple</title>
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
     <style>
         /* Estilos básicos para que el formulario se vea ordenado */
         body {

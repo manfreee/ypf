@@ -3,7 +3,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 // Carga de conexión con ruta absoluta
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+require_once __DIR__ . '/conexion.php';
 
 if (!$conexion) {
     echo json_encode(["error" => "Error de conexión a la base de datos"]);

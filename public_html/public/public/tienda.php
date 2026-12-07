@@ -2,9 +2,14 @@
 /*Obtiene el producto desde la base de datos, muestra su información,
   permite seleccionar la cantidad y el servicio opcional, y envía la
   selección al carrito mediante una solicitud POST.*/
-session_start();
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
-include_once($_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
+include_once(__DIR__ . '/../../conexion.php');
+include_once(__DIR__ . '/componentes/header.php');
 
 // Recibe el ID por GET (ej: tienda.php?id=2), si no viene nada usa el 1 por defecto
 $id_producto = isset($_GET['id']) ? (int)$_GET['id'] : (isset($_GET['id_producto']) ? (int)$_GET['id_producto'] : 1);
@@ -22,14 +27,14 @@ $producto = $resultado->fetch_assoc();
 
 if (!$producto) {
     echo "<div class='cont'><p>El producto solicitado no está disponible.</p></div>";
-    include_once($_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php');
+    include_once(__DIR__ . '/componentes/footer.php');
     exit();
 }
 
-$imagen = "/css/recursos/img/productos/" . $producto['imagen'];
+$imagen = $base . "/css/recursos/img/productos/" . $producto['imagen'];
 $stmt->close();
 ?>
-<link rel="stylesheet" href="/css/tienda.css">
+<link rel="stylesheet" href="<?= $base ?>/css/tienda.css">
 <!-- <header class="tienda-header">
         <h1>Nuestros Productos</h1>
         <?php
@@ -73,7 +78,7 @@ $stmt->close();
             </div>
             <p class="pequenio texto-modulo"> <?= nl2br(htmlspecialchars($producto['descripcion'])) ?></p>
         </div>
-        <form class="form-carrito" action="/public/usuarios/carrito.php" method="POST">
+        <form class="form-carrito" action="<?= $base ?>/public/public/usuarios/carrito.php" method="POST">
 
             <!-- Los valores permiten al carrito identificar y calcular el producto seleccionado. -->
             <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
@@ -164,7 +169,7 @@ $stmt->close();
     </div>
 </section>
 
-<script src="/js/agregar-cantidad.js"></script>
+<script src="<?= $base ?>/js/agregar-cantidad.js"></script>
 
 <script>
     // Permite cambiar la imagen principal al seleccionar una miniatura.
@@ -181,4 +186,4 @@ $stmt->close();
     });
 </script>
 
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/componentes/footer.php'; ?>

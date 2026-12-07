@@ -2,11 +2,13 @@
 /*Actúa como un endpoint de backend (procesador AJAX) exclusivo para actualizar el nombre de un módulo existente en la base de datos. Se encarga de iniciar la sesión, validar que el usuario esté autenticado, verificar que la petición sea de tipo POST y sanitizar/validar los datos recibidos (id_modulo y nombre_modulo). Antes de ejecutar la actualización mediante una consulta preparada (UPDATE), comprueba la propiedad del módulo a través de una función auxiliar para garantizar la seguridad. Al finalizar el proceso (exitoso o con error silenciado en logs), termina silenciosamente la ejecución sin redirección ni salidas de texto, ideal para ser consumido por un script JS de fondo.*/
 
 // Iniciar o reanudar la sesión del usuario
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Incluir archivos necesarios: conexión a la BD y funciones específicas para módulos
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/public/usuarios/funciones/modulo-funciones.php';
+require_once __DIR__ . '/../../../../conexion.php';
+require_once __DIR__ . '/modulo-funciones.php';
 
 // Verificar si el usuario está autenticado; de lo contrario, cancela la ejecución
 if (!isset($_SESSION['id_usuario'])) {

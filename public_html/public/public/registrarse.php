@@ -1,9 +1,12 @@
 <?php
-// Inicia la sesión
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Carga la conexión a la base de datos
-require_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+require_once(__DIR__ . '/../../conexion.php');
 
 // Mensaje que se mostrará en el formulario cuando ocurra un error
 $mensaje = "";
@@ -68,7 +71,7 @@ if (isset($_POST['registrarse'])) {
 
                 // guarda el mensaje en la sesión para mostrarlo en la página de inicio de sesión
                 $_SESSION['mensaje_exito'] = "¡Registro completado con éxito! Ahora puedes iniciar sesión.";
-                header("Location: iniciar-sesion.php");
+                header("Location: " . $base . "/public/public/iniciar-sesion.php");
                 exit();
             }   catch (Exception $e) {
                 // Si falla la inserción, revierte cualquier cambio de la transacción
@@ -86,8 +89,8 @@ if (isset($_POST['registrarse'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--  estilo utilizado por el formulario -->
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/autenticacion.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
     <title>NecoTracking - Registro</title>
 </head>
 <body>
@@ -104,6 +107,7 @@ if (isset($_POST['registrarse'])) {
             <form class="borde-redondeado shadow formulario form-iniciar-sesion" method="POST" action="registrarse.php">
                 <h4 class="titulo-form color-primario nulshock">Registrarse</h4>
                 <div class="form-cuerpo">
+                    
                     <div class="contenedor-dividido">
                         <div class="input-grupo">
                             <div class="contenedor-input">
@@ -111,6 +115,7 @@ if (isset($_POST['registrarse'])) {
                                 <input required placeholder="Nombre" name="nombre" class="form-input" type="text" autocomplete="off" value="<?= htmlspecialchars($_POST['nombre'] ?? '') ?>" />
                             </div>
                         </div>
+
                         <div class="input-grupo">
                             <div class="contenedor-input">
                                 <iconify-icon icon="solar:user-linear" class="input-icon color-primario icon-h6"></iconify-icon>
@@ -118,12 +123,14 @@ if (isset($_POST['registrarse'])) {
                             </div>
                         </div>
                     </div>
+
                     <div class="input-grupo">
                         <div class="contenedor-input">
                             <iconify-icon icon="material-symbols:location-away-rounded" class="input-icon color-primario icon-h6"></iconify-icon>
                             <input placeholder="País" name="pais" class="form-input" type="text" autocomplete="off" value="<?= htmlspecialchars($_POST['pais'] ?? '') ?>" />
                         </div>
                     </div>
+
                     <div class="contenedor-dividido">
                         <div class="input-grupo">
                             <div class="contenedor-input">
@@ -131,6 +138,7 @@ if (isset($_POST['registrarse'])) {
                                 <input placeholder="Provincia" name="provincia" class="form-input" type="text" autocomplete="off" value="<?= htmlspecialchars($_POST['provincia'] ?? '') ?>" />
                             </div>
                         </div>
+
                         <div class="input-grupo">
                             <div class="contenedor-input">
                                 <iconify-icon icon="material-symbols:location-away-rounded" class="input-icon color-primario icon-h6"></iconify-icon>
@@ -138,12 +146,14 @@ if (isset($_POST['registrarse'])) {
                             </div>
                         </div>
                     </div>
+
                     <div class="input-grupo">
                         <div class="contenedor-input">
                             <iconify-icon icon="mdi:email" class="input-icon color-primario icon-h6"></iconify-icon>
                             <input required placeholder="Email" name="email" class="form-input" type="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" />
                         </div>
                     </div>
+
                     <div class="input-grupo">
                         <div class="contenedor-input">
                             <iconify-icon icon="fluent:password-16-filled" class="input-icon color-primario icon-h6"></iconify-icon>
@@ -154,14 +164,17 @@ if (isset($_POST['registrarse'])) {
                         </div>
                     </div>
                 </div>
+
                 <div class="contenedor-texto">
                     <?php if (!empty($mensaje)): ?>
                         <p class="muy-pequenio negrita-swiss color-error"><?php echo htmlspecialchars($mensaje); ?></p>
                     <?php endif; ?>
                 </div>
+
                 <button class="btn-primario btn-enviar" type="submit" name="registrarse">
                     <span class="pequenio color-blanco negrita-swiss">Crear cuenta</span>
                 </button>
+
                 <div class="form-footer">
                     <a class="pequenio iniciar-sesion-link" href="iniciar-sesion.php">
                         ¿Ya tienes cuenta? <span class="pequenio negrita-swiss">Iniciar sesión</span>
@@ -170,6 +183,6 @@ if (isset($_POST['registrarse'])) {
             </form>
         </div>
     </main>
-    <script src="/js/visualizarContrasenia.js"></script>
+    <script src="<?= $base ?>/js/visualizarContrasenia.js"></script>
 </body>
 </html>

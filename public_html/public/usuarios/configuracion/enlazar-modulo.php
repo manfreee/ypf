@@ -6,15 +6,17 @@ y registrar los diferentes modulos de configuracion que tendra el usuario
 2 vocales 3 numeros y una letra consonante
 */
 
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+include_once(__DIR__ . '/../../../../conexion.php');
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
 // Verificar si el usuario está autenticado
 if (!isset($_SESSION['id_usuario'])) {
-    header('Location: /iniciar-sesion.php');
+    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
     exit();
 }
 

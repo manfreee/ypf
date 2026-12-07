@@ -1,9 +1,11 @@
 <?php
 /*Este script es el gestor de módulos fotovoltaicos/solares (modulos.php). Cumple una doble función: consulta y prepara la información de los módulos del usuario trayendo las últimas lecturas de sensores (tensión, corriente, potencia) para dibujarlos en tarjetas interactivas, y por otro lado, procesa el alta de un nuevo módulo validando la duplicidad del número de serie, aplicando la función configuracionInicialModulo() y renderizando la ventana flotante para ingresar dicho código.*/
 // Incluye las dependencias necesarias: conexión, función de inicialización y control de sesión
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/public/usuarios/funciones/configuracion-inicial-modulo.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/public/public/funciones/session.php';
+require_once __DIR__ . '/../../../../conexion.php';
+require_once __DIR__ . '/../funciones/configuracion-inicial-modulo.php';
+require_once __DIR__ . '/../../funciones/session.php';
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Verifica que el usuario haya iniciado sesión antes de cargar la información
 if (!isset($_SESSION['id_usuario'])) {
@@ -58,7 +60,7 @@ $stmt->close();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
     if (isset($sesion_activa) && !$sesion_activa) {
         // Redirigir si no hay sesión activa
-        header("Location: /iniciar-sesion.php");
+        header("Location: " . $base . "/public/public/iniciar-sesion.php");
         exit;
     }
 
@@ -98,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
                 }
 
                 // Redirigir al panel del modulo recién creado
-                header("Location: /public/usuarios/panel-control.php?id_modulo=" . urlencode($id_modulo));
+                header("Location: " . $base . "/public/public/usuarios/panel-control.php?id_modulo=" . urlencode($id_modulo));
                 exit;
 
             } else {
@@ -124,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
 <div class="contenedor-modulos">
  <?php if (!empty($modulos)): ?>
 <?php foreach ($modulos as $modulo) { ?>
-        <div class="modulo" data-id="<?= (int)$modulo['id_modulo'] ?>" onclick="window.location.href='/public/usuarios/panel-control.php?id_modulo=<?= (int)$modulo['id_modulo'] ?>'">
+        <div class="modulo" data-id="<?= (int)$modulo['id_modulo'] ?>" onclick="window.location.href='<?= $base ?>/public/public/usuarios/panel-control.php?id_modulo=<?= (int)$modulo['id_modulo'] ?>'">
             <div class="cont-superior">
                 <h6 class="medium texto-truncado"><?= htmlspecialchars($modulo['nombre']) ?></h6>
             </div>
@@ -170,7 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
 
 <!-- Modal o tarjeta flotante para la registración de un nuevo módulo -->
 <div class="flotante borde-redondeado shadow oculto">
-    <form class="form-agregar-modulo" method="POST" action="/public/usuarios/configuracion/modulos.php">
+    <form class="form-agregar-modulo" method="POST" action="<?= $base ?>/public/public/usuarios/configuracion/modulos.php">
         <div class="input-grupo">
             <div class="contenedor-input">
                 <iconify-icon icon="sidekickicons:password-pencil-20-solid"
@@ -198,4 +200,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
 </div>
 
 <!-- Script para manejar la visibilidad de la ventana flotante -->
-<script src="/js/mostrar-flotante.js"></script>
+<script src="<?= $base ?>/js/mostrar-flotante.js"></script>

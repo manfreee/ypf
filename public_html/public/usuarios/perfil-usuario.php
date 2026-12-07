@@ -6,18 +6,20 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
 // Verificar autenticación
 if (!isset($_SESSION['id_usuario'])) {
-    header('Location: /public/public/iniciar-sesion.php');
+    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
     exit();
 }
 
 // Incluye el encabezado global de la aplicación web
-include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
+include __DIR__ . '/../componentes/header.php';
 ?>
 <!-- Enlaces a las hojas de estilo CSS para el diseño del panel de usuario y formularios -->
-<link rel="stylesheet" href="/css/configuracion.css">
-<link rel="stylesheet" href="/css/autenticacion.css">
+<link rel="stylesheet" href="<?= $base ?>/css/configuracion.css">
+<link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
 
 <main>
     <!-- Contenedor principal del panel de configuración de perfil de usuario -->
@@ -41,7 +43,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
             </div>
             
             <!-- Enlace directo para destruir la sesión y salir del sistema -->
-            <a href="/public/public/funciones/cerrar-sesion.php" class="eleccion-configuracion">
+            <a href="<?= $base ?>/public/public/funciones/cerrar-sesion.php" class="eleccion-configuracion">
                 <p class="pequenio light">Cerrar sesión</p>
             </a>
         </div>
@@ -55,10 +57,10 @@ include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
 </main>
 
 <!-- Scripts de JavaScript encargados de gestionar los eventos de interacción, modales y llamadas AJAX -->
-<script src="/js/configuracion.js"></script>
-<script src="/js/mostrarModificar.js"></script>
-<script src="/js/mostrar-flotante.js"></script>
-<script src="/js/modificar.js"></script>
+<script src="<?= $base ?>/js/configuracion.js"></script>
+<script src="<?= $base ?>/js/mostrarModificar.js"></script>
+<script src="<?= $base ?>/js/mostrar-flotante.js"></script>
+<script src="<?= $base ?>/js/modificar.js"></script>
 
 <!-- Carga del componente de pie de página global -->
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/../componentes/footer.php'; ?>

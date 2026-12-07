@@ -1,12 +1,11 @@
 <?php
     // Se incluye la conexión a la base de datos.
     // $_SERVER["DOCUMENT_ROOT"] apunta a la raíz del servidor, por eso se conecta a /PHP/conexion.php.
-    include_once $_SERVER["DOCUMENT_ROOT"]. "/PHP/conexion.php";
+    include_once __DIR__ . "/../../../conexion.php";
 
-    include_once $_SERVER["DOCUMENT_ROOT"]. "/PHP/conexion.php";
- 
-    // Se inicia la sesión del usuario para verificar si está autenticado.
-    // CAMBIO: se verifica que no haya una sesión ya iniciada, para evitar el aviso "session already active".
+    $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
+    // Se verifica que no haya una sesión ya iniciada, para evitar el aviso "session already active".
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -14,17 +13,17 @@
     // CAMBIO: control de acceso activado. Antes los header() estaban comentados, así que
     // cualquiera veía todos los usuarios y sus correos, y sin sesión el código seguía ejecutándose.
     // Ahora, si no hay sesión, se manda a iniciar sesión y se corta la ejecución con exit().
-    if (!isset($_SESSION['usuario'])) {
-        header("Location: /public/public/iniciar-sesion.php");
+    if (!isset($_SESSION['id_usuario'])) {
+        header("Location: " . $base . "/public/public/iniciar-sesion.php");
         exit();
     }
  
     // Se verifica que el usuario tenga rol 1 (administrador).
     // AJUSTAR: este archivo lee $_SESSION['rol']. A confirmar que el login guarde el rol con esa clave
     // (usar la misma en buscar-usuarios.php, donde se leía $_SESSION['usuario']['id_rol']).
-    if (($_SESSION['rol'] ?? null) != 1) {
+    if (($_SESSION['id_rol'] ?? null) != 1) {
         // Bloquea el acceso a usuarios no autorizados.
-        header("Location: /index.php");
+        header("Location: " . $base . "/index.php");
         exit();
     }
  
@@ -46,6 +45,7 @@
  
     // Barra de búsqueda para buscar usuarios por nombre o correo.
     ?>
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
     <input type='text' name='buscar' placeholder='Buscar usuario por nombre o correo' oninput='showUser(this.value)'>
     <section style='border:1px solid #ff0000ff; padding:20px;' id='txtHint'>
         <?php
@@ -78,7 +78,7 @@
             if (this.readyState == 4 && this.status == 200) {
                 document.getElementById("txtHint").innerHTML = this.responseText;
             }
-        };.
+        };
 
         xmlhttp.open("GET", "procesar-busqueda.php?q=" + encodeURIComponent(str) + "&tabla=" + tabla, true); 
         // AJUSTAR: procesar-busqueda.php es el archivo de búsqueda

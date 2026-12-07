@@ -2,13 +2,15 @@
 /*Este código funciona como un endpoint de una API REST que devuelve datos en formato JSON. Se encarga de recibir mediante parámetros GET el identificador de un módulo (id_modulo) y un límite opcional de registros, consulta las mediciones de energía en la base de datos ordenándolas por fecha descendente, procesa y convierte el valor de energía de kilovatios-hora (kWh) a vatios-hora (Wh), e invierte el orden del array para devolver la serie temporal cronológicamente lista para ser graficada en el frontend.*/
 
 // Iniciar sesión para validar propiedad del módulo si aplica
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Especificar encabezado JSON para respuestas API
 header('Content-Type: application/json; charset=utf-8');
 
 // Incluye el archivo de conexión a la base de datos
-include($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+include(__DIR__ . '/../../../conexion.php');
 
 // Sanitización de parámetros URL recibidos por GET
 $id_modulo = filter_input(INPUT_GET, 'id_modulo', FILTER_VALIDATE_INT) ?? 0;

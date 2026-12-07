@@ -1,16 +1,21 @@
 <?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
 // Gestiona la accion de agregar al carrito.
 $mensaje = '';
 
-// Inicia la sesión
-session_start();
-
 // Carga la conexión a la base de datos
-require_once$_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+require_once __DIR__ . '/../../../conexion.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btnAccion'])) {
-    if (!isset($_SESSION['usuario_id'])) {
-        header("Location: ../usuarios/iniciar-sesion.php");
+    if (!isset($_SESSION['id_usuario'])) {
+        header("Location: " . $base . "/public/public/iniciar-sesion.php");
+        exit;
     }
     if ($_POST['btnAccion'] === 'Agregar') {
         // Validar que el ID sea numérico
@@ -32,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btnAccion'])) {
             ];
             combinar_carrito($_SESSION['carrito']);
 
-            header("Location: /public/usuarios/carrito.php");
+            header("Location: " . $base . "/public/public/usuarios/carrito.php");
             exit;
         } else {
             $mensaje = "ID de producto no válido";

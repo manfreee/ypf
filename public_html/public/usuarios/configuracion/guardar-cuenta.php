@@ -2,13 +2,15 @@
 /*Este script es el endpoint controlador (guardar-cuenta.php) que procesa la actualización de datos personales del usuario. Valida que exista una sesión activa, recibe los campos enviados por POST, verifica que ningún dato esté vacío y valida el formato del correo electrónico (FILTER_VALIDATE_EMAIL). Si encuentra errores de validación, responde inmediatamente con un JSON estructurado ('ok' => false). Si los datos son válidos, escapa las variables con mysqli_real_escape_string y ejecuta un UPDATE en la tabla usuarios retornando una respuesta JSON de éxito o fallo.*/
 
 // Inicia o reanuda la sesión del usuario
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Establece la cabecera HTTP para indicar que la respuesta será devuelta en formato JSON
 header('Content-Type: application/json');
 
 // Incluye el archivo de conexión a la base de datos de manera única
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+include_once(__DIR__ . '/../../../../conexion.php');
 
 // Verifica si existe la sesión activa del usuario; de lo contrario, retorna un error en JSON
 if (!isset($_SESSION['id_usuario'])) {

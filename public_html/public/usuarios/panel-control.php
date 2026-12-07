@@ -1,8 +1,14 @@
 <?php
-/*Este código construye el panel de control (dashboard) para el monitoreo de módulos solares o de energía. Valida los permisos del usuario, consulta sus módulos asociados y obtiene las últimas lecturas eléctricas (tensión, corriente, potencia y energía). Además, recupera los últimos 20 registros para graficar la fluctuación de energía en tiempo real con ApexCharts, calcula un estimado monetario en pesos argentinos (ARS) según los kWh generados y renderiza los selectores para filtrar la información.*/
+/*Este código construye el panel de control (dashboard) para el monitoreo de módulos solares o de energía. 
+Valida los permisos del usuario, consulta sus módulos asociados y obtiene las últimas lecturas eléctricas 
+(tensión, corriente, potencia y energía). Además, recupera los últimos 20 registros para graficar la fluctuación 
+de energía en tiempo real con ApexCharts, calcula un estimado monetario en pesos argentinos (ARS) según los kWh 
+generados y renderiza los selectores para filtrar la información.*/
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 // Incluye la cabecera de la interfaz de usuario autenticado
-include($_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header-usuario.php');
+include(__DIR__ . '/../componentes/header-usuario.php');
 
 // Inicia la sesión PHP en caso de que no haya sido iniciada previamente
 if (session_status() === PHP_SESSION_NONE) { 
@@ -10,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Carga de la conexión a la base de datos
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+include_once(__DIR__ . '/../../../conexion.php');
 
 // Obtención de parámetros mediante la sesión y solicitudes GET (con valores por defecto)
 $id_usuario = $_SESSION['id_usuario'] ?? null;
@@ -110,77 +116,75 @@ $estimado = ($energia !== null) ? ($energia * $precio_kwh) : 0;
 ?>
 
 <!-- Hojas de estilo locales e internas del panel -->
-<link rel="stylesheet" href="/css/panel-control.css">
+<link rel="stylesheet" href="<?= $base ?>/css/panel-control.css">
 
 <style>
-.filtro-panel{background:#fff;padding:18px;border-radius:12px;margin-bottom:20px;box-shadow:0px 2px 6px #00000015;display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
-.filtro-panel label{font-weight:bold;}
-.grid-control-panel{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;}
-.grid-secundaria{flex:1;min-width:300px;padding:15px;background:#fff;border-radius:12px;box-shadow:0px 2px 6px #00000018;}
-.grafico{height:300px;}
-.tarjeta-ultimo{padding:15px;background:#fff;border-radius:12px;box-shadow:0px 2px 6px #00000018;margin-bottom:25px;}
+    .filtro-panel{background:#fff;padding:18px;border-radius:12px;margin-bottom:20px;box-shadow:0px 2px 6px #00000015;display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
+    .filtro-panel label{font-weight:bold;}
+    .grid-control-panel{display:flex;gap:15px;flex-wrap:wrap;margin-top:15px;}
+    .grid-secundaria{flex:1;min-width:300px;padding:15px;background:#fff;border-radius:12px;box-shadow:0px 2px 6px #00000018;}
+    .grafico{height:300px;}
+    .tarjeta-ultimo{padding:15px;background:#fff;border-radius:12px;box-shadow:0px 2px 6px #00000018;margin-bottom:25px;}
 </style>
 
 <main>
+    <!-- Formulario de filtros para seleccionar el módulo a visualizar -->
+    <form class="filtro-panel" method="get">
+        <label>Módulo:</label>
+        <select name="id_modulo" onchange="this.form.submit()">
+            <?php if (!empty($modulos_usuario)): ?>
+                <?php foreach ($modulos_usuario as $mod): ?>
+                    <?php $sel = ($id_modulo == $mod['id_modulo']) ? 'selected' : ''; ?>
+                    <option value="<?= $mod['id_modulo'] ?>" <?= $sel ?>>
+                        <?= htmlspecialchars($mod['nombre']) ?> (N° serie <?= htmlspecialchars($mod['numero_serie']) ?>)
+                    </option>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <option value="0">Sin módulos registrados</option>
+            <?php endif; ?>
+        </select>
 
-<!-- Formulario de filtros para seleccionar el módulo a visualizar -->
-<form class="filtro-panel" method="get">
-    <label>Módulo:</label>
-    <select name="id_modulo" onchange="this.form.submit()">
-        <?php if (!empty($modulos_usuario)): ?>
-            <?php foreach ($modulos_usuario as $mod): ?>
-                <?php $sel = ($id_modulo == $mod['id_modulo']) ? 'selected' : ''; ?>
-                <option value="<?= $mod['id_modulo'] ?>" <?= $sel ?>>
-                    <?= htmlspecialchars($mod['nombre']) ?> (N° serie <?= htmlspecialchars($mod['numero_serie']) ?>)
-                </option>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <option value="0">Sin módulos registrados</option>
-        <?php endif; ?>
-    </select>
+        <label>Mostrar:</label>
+        <select name="mostrar" onchange="this.form.submit()">
+            <option value="10s" <?= $mostrar == '10s' ? 'selected' : '' ?>>Últimos 20 registros</option>
+        </select>
+    </form>
 
-    <label>Mostrar:</label>
-    <select name="mostrar" onchange="this.form.submit()">
-        <option value="10s" <?= $mostrar == '10s' ? 'selected' : '' ?>>Últimos 20 registros</option>
-    </select>
-</form>
-
-<!-- Tarjeta de información en tiempo real con la lectura más reciente del módulo -->
-<div class="tarjeta-ultimo">
-    <h3>Último registro</h3>
-    <p><strong>Fecha:</strong> <?= $fecha_ultimo ?? "—" ?></p>
-    <p><strong>Tensión:</strong> <?= $tension !== null ? $tension . " V" : "—" ?></p>
-    <p><strong>Corriente:</strong> <?= $corriente !== null ? $corriente . " A" : "—" ?></p>
-    <p><strong>Potencia:</strong> <?= $potencia !== null ? $potencia . " W" : "—" ?></p>
-    <p><strong>Energía:</strong> <?= $energia !== null ? $energia . " kWh" : "—" ?></p>
-</div>
-
-<!-- Contenedor del gráfico de área/líneas de la fluctuación de energía -->
-<div class="grid-control-panel">
-    <div class="grid-secundaria">
-        <div class="contenedor-informacion">
-            <p class="gris-claro">Fluctuación de energía (Wh)</p>
-        </div>
-        <div class="grafico" id="chartDetallado"></div>
+    <!-- Tarjeta de información en tiempo real con la lectura más reciente del módulo -->
+    <div class="tarjeta-ultimo">
+        <h3>Último registro</h3>
+        <p><strong>Fecha:</strong> <?= $fecha_ultimo ?? "—" ?></p>
+        <p><strong>Tensión:</strong> <?= $tension !== null ? $tension . " V" : "—" ?></p>
+        <p><strong>Corriente:</strong> <?= $corriente !== null ? $corriente . " A" : "—" ?></p>
+        <p><strong>Potencia:</strong> <?= $potencia !== null ? $potencia . " W" : "—" ?></p>
+        <p><strong>Energía:</strong> <?= $energia !== null ? $energia . " kWh" : "—" ?></p>
     </div>
-</div>
 
-<!-- Tarjeta con el importe monetario estimado de la energía producida -->
-<div class="tarjeta-ultimo">
-    <h3>Valor estimado generado</h3>
-    <p><strong>$ ARS:</strong> $<?= number_format($estimado, 2, ",", ".") ?></p>
-</div>
+    <!-- Contenedor del gráfico de área/líneas de la fluctuación de energía -->
+    <div class="grid-control-panel">
+        <div class="grid-secundaria">
+            <div class="contenedor-informacion">
+                <p class="gris-claro">Fluctuación de energía (Wh)</p>
+            </div>
+            <div class="grafico" id="chartDetallado"></div>
+        </div>
+    </div>
 
-<!-- Transferencia de variables PHP hacia variables globales en JavaScript -->
-<script>
-window.id_modulo = <?= json_encode($id_modulo) ?>;
-window.datosDetallado = <?= json_encode($datos_detallados) ?>;
-</script>
+    <!-- Tarjeta con el importe monetario estimado de la energía producida -->
+    <div class="tarjeta-ultimo">
+        <h3>Valor estimado generado</h3>
+        <p><strong>$ ARS:</strong> $<?= number_format($estimado, 2, ",", ".") ?></p>
+    </div>
 
-<!-- Librería externa para gráficos ApexCharts y script de inicialización -->
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-<script src="/js/configuracionChart.js"></script>
+    <!-- Transferencia de variables PHP hacia variables globales en JavaScript -->
+    <script>
+    window.id_modulo = <?= json_encode($id_modulo) ?>;
+    window.datosDetallado = <?= json_encode($datos_detallados) ?>;
+    </script>
 
+    <!-- Librería externa para gráficos ApexCharts y script de inicialización -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="<?= $base ?>/js/configuracionChart.js"></script>
 </main>
 </body>
 </html>

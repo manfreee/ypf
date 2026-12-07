@@ -1,11 +1,14 @@
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; ?>
+<?php
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+include __DIR__ . '/componentes/header.php';
+?>
 
-<link rel="stylesheet" href="/css/funcionamiento.css">
+<link rel="stylesheet" href="<?= $base ?>/css/funcionamiento.css">
 
 <!-- Presentación principal. -->
 <header class="header-funcionamiento">
     <div class="cont-img">
-        <img src="/css/recursos/img/panel-1.v4.png">
+        <img src="<?= $base ?>/css/recursos/img/panel-1.v4.png">
     </div>
     <div class="contenedor-textos">
         <p class="grande ethnocentric color-blanco titulo-principal">CONOCÉ LA ENERGÍA AZUL</p>
@@ -20,7 +23,7 @@
 <section class="contenedor-informacion-general">
     <div class="contenedor-izquierda">
         <div class="borde-redondeado cont-img">
-            <img class="borde-redondeado" src="/css/recursos/img/paneles-funcionamiento.jpg">
+            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/paneles-funcionamiento.jpg">
         </div>
         <div class="contenedor-texto">
             <p class="color-primario nulshock">BENEFICIOS DE LA ENERGIA RENOVABLE:</p>
@@ -48,7 +51,7 @@
         </div>
 
         <div class="borde-redondeado cont-img">
-            <img class="borde-redondeado" src="/css/recursos/img/paneles-funcionamiento-2.jpg">
+            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/paneles-funcionamiento-2.jpg">
         </div>
     </div>
 </section>
@@ -74,7 +77,7 @@
     </div>
     <div class="contenedor-principal">
         <div class="cont-img">
-            <img src="/css/recursos/img/panel-1.v3.png">
+            <img src="<?= $base ?>/css/recursos/img/panel-1.v3.png">
         </div>
     </div>
     <div class="contenedor-derecha">
@@ -131,10 +134,10 @@
             </div>
         </div>
         <div class="cont-img">
-            <img src="/css/recursos/img/Group 9.png">
+            <img src="<?= $base ?>/css/recursos/img/Group 9.png">
         </div>
     </div>
 </section>
 
 <!-- Inlcuir el footer-->
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/componentes/footer.php'; ?>

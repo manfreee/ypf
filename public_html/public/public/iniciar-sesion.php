@@ -3,16 +3,17 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
 if (isset($_SESSION['id_usuario'])) {
     if ($_SESSION['id_rol'] == 1) {
-        //header("Location: admin/panel-admin.php");
-        header("Location: /index.php"); 
+        header("Location: " . $base . "/public/public/admin/panel-admin.php");
     } else {
-        header("Location: /index.php");
+        header("Location: " . $base . "/index.php");
     }
     exit();
 }
-require_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+require_once(__DIR__ . '/../../conexion.php');
 $mensaje_error = "";
 $mensaje_exito = "";
 
@@ -29,7 +30,6 @@ if (isset($_POST['iniciar-sesion'])) {
     if (empty($email) || empty($contrasena)) {
         $mensaje_error = "Error: Ambos campos son obligatorios.";
     } else {
-        // Uso de Sentencias Preparadas para mayor seguridad y compatibilidad
         $stmt = mysqli_prepare($conexion, "SELECT id_usuario, nombre, apellido, email, contrasena, id_rol FROM usuarios WHERE email = ?");
         mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
@@ -47,17 +47,17 @@ if (isset($_POST['iniciar-sesion'])) {
                 $password_correcta = true;
             }
             if ($password_correcta) {
+                session_regenerate_id(true);
                 $_SESSION['id_usuario'] = $usuario['id_usuario'];
                 $_SESSION['nombre'] = $usuario['nombre'];
                 $_SESSION['apellido'] = $usuario['apellido'];
                 $_SESSION['email'] = $usuario['email'];
                 $_SESSION['id_rol'] = $usuario['id_rol'];
 
-                // Redirección corregida según el rol
                 if ($usuario['id_rol'] == 1) {
-                    header("Location: admin/panel-admin.php");
+                    header("Location: " . $base . "/public/public/admin/panel-admin.php");
                 } else {
-                    header("Location: /index.php");
+                    header("Location: " . $base . "/index.php");
                 }
                 exit();
             } else {
@@ -76,8 +76,8 @@ if (isset($_POST['iniciar-sesion'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/autenticacion.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
     <title>NecoTracking - Iniciar Sesión</title>
 </head>
 
@@ -93,6 +93,7 @@ if (isset($_POST['iniciar-sesion'])) {
                     <span class="texto grande color-blanco ethnocentric">Iniciar</span>
                     <span class="linea"></span>
                 </div>
+                
                 <div class="fila">
                     <span class="linea"></span>
                     <span class="texto grande color-blanco ethnocentric">Sesión</span>
@@ -147,6 +148,6 @@ if (isset($_POST['iniciar-sesion'])) {
         </div>
     </main>
     <!-- Permite alternar la visibilidad del campo de contraseña. -->
-    <script src="/js/visualizarContrasenia.js"></script>
+    <script src="<?= $base ?>/js/visualizarContrasenia.js"></script>
 </body>
 </html>

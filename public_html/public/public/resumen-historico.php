@@ -1,12 +1,17 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/conexion.php';
+require_once __DIR__ . '/../../../conexion.php';
 
-// Verificar si el usuario está autenticado
-session_start();
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 if (!isset($_SESSION['id_usuario'])) {
-    header('Location: /iniciar-sesion.php');
+    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
     exit();
 }
+
 // Obtener el ID del módulo del usuario
 $id_usuario = $_SESSION['id_usuario'];
 $query = "SELECT id_modulo FROM modulos WHERE id_usuario = ?";
@@ -90,7 +95,7 @@ $resultados = $stmt->get_result();
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/estilos.css">
     <style>
         .card {
             border-radius: 15px;
@@ -121,7 +126,7 @@ $resultados = $stmt->get_result();
     </style>
 </head>
 <body>
-    <?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; ?>
+    <?php include __DIR__ . '/../componentes/header.php'; ?>
 
     <div class="container mt-4">
         <h2 class="mb-4">Resumen Histórico de Datos</h2>
@@ -204,24 +209,24 @@ $resultados = $stmt->get_result();
                         <thead>
                             <tr>
                                 <th>Fecha y Hora</th>
-                                <th>Tensión (V)</th>
+                                <th>Voltaje (V)</th>
                                 <th>Corriente (A)</th>
                                 <th>Potencia (W)</th>
                                 <th>Energía (kWh)</th>
                                 <th>Ángulo (°)</th>
-                                <th>Intensidad (Lux)</th>
+                                <th>Lux (Lux)</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php while ($fila = $resultados->fetch_assoc()): ?>
                             <tr>
                                 <td><?php echo date('d/m/Y H:i:s', strtotime($fila['fecha_hora'])); ?></td>
-                                <td><?php echo number_format($fila['tension'], 1); ?></td>
-                                <td><?php echo number_format($fila['corriente'], 2); ?></td>
-                                <td><?php echo number_format($fila['potencia'], 1); ?></td>
-                                <td><?php echo number_format($fila['energia'], 2); ?></td>
-                                <td><?php echo number_format($fila['angulo'], 1); ?></td>
-                                <td><?php echo number_format($fila['intensidad'], 0); ?></td>
+                                <td><?php echo number_format($fila['voltajeMax'], 1); ?></td>
+                                <td><?php echo number_format($fila['corrienteMax'], 2); ?></td>
+                                <td><?php echo number_format($fila['potenciaMax'], 1); ?></td>
+                                <td><?php echo number_format($fila['energiaMax'], 2); ?></td>
+                                <td><?php echo number_format($fila['anguloMax'], 1); ?></td>
+                                <td><?php echo number_format($fila['luxMax'], 0); ?></td>
                             </tr>
                             <?php endwhile; ?>
                             <?php if ($resultados->num_rows === 0): ?>
