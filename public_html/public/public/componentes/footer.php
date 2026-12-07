@@ -48,7 +48,7 @@
             </div>
         </div>
     </div>
-    <h6 class="pequenio copy"><b class="color-blanco">© Copyright 2025. Todos los derechos reservados | NecoTracking ©</b></h6>
+    <h6 class="pequenio copy"><b class="color-blanco">Funcionamiento del servidor y sitio desarrollado por estudiantes de 7° año de la tecnicatura en Programación. <br> © Copyright 2025. Todos los derechos reservados | NecoTracking ©</b></h6>
 </footer>
 </main>
 </body>
