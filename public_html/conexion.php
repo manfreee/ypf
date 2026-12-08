@@ -6,8 +6,12 @@ $bbdd = "a0030581_modulos"; // Nombre de la base de datos registrada en DON WEB
 //$usuario = "root";
 
 // Credenciales de la base de datos en DON WEB
-$contrasena = "mawuDEfo16";
-$usuario = "a0030581_modulos";
+/*$contrasena = "mawuDEfo16";
+$usuario = "a0030581_modulos"; */
+
+//Credenciales locales
+$contrasena = "";
+$usuario = "root";
 
 // Crear la conexión
 $conexion = mysqli_connect($host, $usuario, $contrasena, $bbdd);
