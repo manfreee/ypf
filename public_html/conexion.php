@@ -1,15 +1,16 @@
 <?php
-$host = "localhost";
-$bbdd = "a0030581_modulos"; // Nombre de la base de datos registrada en DON WEB
-
-//$contrasena = "";
-//$usuario = "root";
-
-// Credenciales de la base de datos en DON WEB
-/*$contrasena = "mawuDEfo16";
-$usuario = "a0030581_modulos"; */
+/*
+    $host = "localhost";
+    $bbdd = "a0030581_modulos"; // Nombre de la base de datos registrada en DON WEB
+    
+    //credenciales de la base de datos en donweb
+    $contrasena = "mawuDEfo16";
+    $usuario = "a0030581_modulos";
+*/
 
 //Credenciales locales
+$hots = "localhost";
+$bbdd = "modulos";
 $contrasena = "";
 $usuario = "root";
 
