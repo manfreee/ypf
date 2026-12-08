@@ -9,7 +9,7 @@
 */
 
 //Credenciales locales
-$hots = "localhost";
+$host = "localhost";
 $bbdd = "modulos";
 $contrasena = "";
 $usuario = "root";
