@@ -270,10 +270,11 @@
     .section-escuela .contenedor-informacion, /* Continua la definicion de estilos CSS. */
     .section-escuela .contenedor-informacion.contrario { /* Inicia los estilos del selector '.section-escuela .contenedor-informacion.contrario'. */
         display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-        grid-template-columns: 1fr 1fr; /* imagen y texto lado a lado */ /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
+        grid-template-columns: 1fr; /* Apila el contenido para dar espacio al texto. */
         grid-template-areas: /* Define la propiedad CSS 'grid-template-areas' con el valor indicado. */
-            "sub sub" /* Continua la definicion de estilos CSS. */
-            "img texto"; /* Finaliza esta declaracion CSS. */
+            "sub"
+            "img"
+            "texto";
         gap: 1.5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
     } /* Cierra el bloque de reglas CSS actual. */
 
@@ -287,8 +288,8 @@
     } /* Cierra el bloque de reglas CSS actual. */
 
     .section-escuela .contenedor-informacion .contenedor-desarrollo p { /* Inicia los estilos del selector '.section-escuela .contenedor-informacion .contenedor-desarrollo p'. */
-        grid-area: texto; /* Define la propiedad CSS 'grid-area' con el valor indicado. */
-        
+        grid-area: auto;
+        grid-column: 1;
     } /* Cierra el bloque de reglas CSS actual. */
 
 

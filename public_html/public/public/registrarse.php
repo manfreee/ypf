@@ -91,6 +91,7 @@ if (isset($_POST['registrarse'])) {
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="<?= $base ?>/css/general.css">
     <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
+    <link rel="icon" type="image/x-icon" href="<?= $base ?>/css/recursos/logo/LOGO-DE-SOL-YPF-con-relleno.ico">
     <title>NecoTracking - Registro</title>
 </head>
 <body>
@@ -98,6 +99,7 @@ if (isset($_POST['registrarse'])) {
         <div class="contenedor-principal">
             <div class="circulo uno"></div>
             <div class="circulo dos"></div>
+            <a class="auth-home-link nulshock" href="<?= $base ?>/index.php">NecoTracking</a>
             <div class="contenedor-letras">
                 <div class="fila">
                     <span class="texto grande color-blanco ethnocentric subrayado">Registro</span>

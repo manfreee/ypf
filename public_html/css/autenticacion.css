@@ -13,12 +13,16 @@ main { /* Inicia los estilos del selector 'main'. */
 .contenedor-principal { /* Inicia los estilos del selector '.contenedor-principal'. */
 
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: 100vh; /* Define la propiedad CSS 'height' con el valor indicado. */
+    min-height: 100vh; /* Define la propiedad CSS 'min-height' con el valor indicado. */
+    min-height: 100svh; /* Usa el alto visible real en navegadores móviles. */
+    position: relative; /* Contiene los adornos decorativos dentro de la pantalla. */
+    overflow: hidden; /* Evita que los adornos produzcan desplazamiento horizontal. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
     flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
     justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
 
     gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
+    padding: 2rem clamp(1rem, 4vw, 2rem); /* Reserva espacio para el formulario en los bordes. */
 } /* Cierra el bloque de reglas CSS actual. */
 
 .contenedor-letras { /* Inicia los estilos del selector '.contenedor-letras'. */
@@ -31,6 +35,26 @@ main { /* Inicia los estilos del selector 'main'. */
     margin: 0 auto; /* Define la propiedad CSS 'margin' con el valor indicado. */
     z-index: 100; /* Define la propiedad CSS 'z-index' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
+
+.auth-home-link {
+    position: absolute;
+    top: 1.25rem;
+    left: clamp(1rem, 4vw, 2rem);
+    z-index: 1001;
+    color: var(--blanco-50);
+    font-size: clamp(.85rem, 2vw, 1.1rem);
+    text-decoration: none;
+}
+
+.auth-home-link:hover {
+    text-decoration: underline;
+}
+
+.auth-home-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
 
 .fila { /* Inicia los estilos del selector '.fila'. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
@@ -147,17 +171,20 @@ main { /* Inicia los estilos del selector 'main'. */
 
 .password-visualizar { /* Inicia los estilos del selector '.password-visualizar'. */
     position: absolute; /* Define la propiedad CSS 'position' con el valor indicado. */
-    right: 20px; /* Define la propiedad CSS 'right' con el valor indicado. */
+    right: 4px; /* Define la propiedad CSS 'right' con el valor indicado. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
     justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
     align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
     cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
+    width: 40px; /* Mantiene un área de interacción cómoda en pantallas táctiles. */
+    height: 40px; /* Mantiene un área de interacción cómoda en pantallas táctiles. */
     padding: 8px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    width: 2px; /* Define la propiedad CSS 'width' con el valor indicado. */
-    aspect-ratio: 1 / 1; /* Define la propiedad CSS 'aspect-ratio' con el valor indicado. */
+    border: 0;
+    background: transparent;
 } /* Cierra el bloque de reglas CSS actual. */
 
 .password-visualizar .input-icon { /* Inicia los estilos del selector '.password-visualizar .input-icon'. */
+    position: static;
     color: var(--negro-600); /* Define la propiedad CSS 'color' con el valor indicado. */
     transition: all 0.2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
@@ -303,13 +330,17 @@ main { /* Inicia los estilos del selector 'main'. */
 
     .formulario { /* Inicia los estilos del selector '.formulario'. */
         max-width: 100%; /* Define la propiedad CSS 'max-width' con el valor indicado. */
-        justify-content: start; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-        height: 100vh; /* Define la propiedad CSS 'height' con el valor indicado. */
-        max-height: 100vh; /* Define la propiedad CSS 'max-height' con el valor indicado. */
+        height: auto; /* Permite que el formulario crezca si el contenido no entra en pantalla. */
+        max-height: none; /* Evita recortar campos en pantallas bajas. */
     } /* Cierra el bloque de reglas CSS actual. */
 
-    .contenedor-principal { /* Inicia los estilos del selector '.contenedor-principal'. */
-        height: 100%; /* Define la propiedad CSS 'height' con el valor indicado. */
+    .form-cuerpo,
+    .contenedor-texto {
+        width: 100%;
+    }
+
+    .form-input {
+        font-size: 16px;
     } /* Cierra el bloque de reglas CSS actual. */
 
 } /* Cierra el bloque de reglas CSS actual. */
