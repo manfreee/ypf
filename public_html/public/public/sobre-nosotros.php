@@ -48,9 +48,11 @@ include __DIR__ . '/componentes/header.php';
             <img src="<?= $base ?>/css/recursos/img/vista-aerea-de-necochea.webp">
         </div>
 
-        <p class="pequenio">Somos un equipo formado por tres Escuelas Técnicas de Necochea, unidas por un mismo
+        <p class="pequenio justificado parrafo">Somos un equipo formado por tres Escuelas Técnicas de Necochea, unidas por un mismo
             objetivo: impulsar la innovación tecnológica y la transición energética.
-            <br>
+        </p>
+
+         <p class="pequenio justificado parrafo">
             En este proyecto integramos el trabajo conjunto de seis tecnicaturas: Programación, Multimedios, Electrónica,
             Maestro Mayor de Obras, Electromecánica y Energías Renovables. Cada una aporta su conocimiento para
             desarrollar soluciones tecnológicas reales y sustentables.
@@ -67,10 +69,12 @@ include __DIR__ . '/componentes/header.php';
         </div>
         <div class="contenedor-desarrollo">
             <h4 class="rockstart media-negrita">Formación en Electrónica y Energías Renovables</h4>
-            <p class="light-swiss">
+            <p class="light-swiss justificado parrafo">
                 La Escuela Técnica N.º 1 ofrece una formación en las especialidades de Electrónica y Energías
                 Renovables.
-                <br>
+            </p>
+
+            <p class="light-swiss justificado parrafo">
                 En Electrónica, los estudiantes trabajan con circuitos, automatización, control, instrumentación y
                 mantenimiento de sistemas electrónicos.
                 La tecnicatura en Energías Renovables se orienta al estudio, diseño y mantenimiento de sistemas solares,
@@ -90,13 +94,15 @@ include __DIR__ . '/componentes/header.php';
 
         <div class="contenedor-desarrollo">
             <h4 class="rockstart media-negrita">Especialización en Construcciones, Electromecánica y Alimentación</h4>
-            <p class="light-swiss">La Escuela Técnica N.º 2 brinda tres trayectos técnicos: Maestro Mayor de Obras
+            <p class="light-swiss justificado parrafo">La Escuela Técnica N.º 2 brinda tres trayectos técnicos: Maestro Mayor de Obras
                 (Construcciones), Electromecánica y Alimentos.
                 En este proyecto, se destacan las especialidades de Construcciones y Electromecánica.
-                <br>
+            </p>
+            <p class="light-swiss justificado parrafo">
                 En Construcciones, los estudiantes adquieren conocimientos en diseño, cálculo estructural, dibujo técnico,
                 materiales, dirección de obra y planificación de proyectos edilicios.
-                <br>
+            </p>
+            <p class="light-swiss justificado parrafo">
                 En Electromecánica, se forman en sistemas mecánicos, eléctricos e industriales, abordando montaje,
                 mantenimiento, máquinas, motores y procesos productivos.
                 Ambas especialidades aportan una base fundamental para proyectos de infraestructura y desarrollo
@@ -118,11 +124,14 @@ include __DIR__ . '/componentes/header.php';
         </div>
         <div class="contenedor-desarrollo">
             <h4 class="rockstart media-negrita">Orientación en Programación y Multimedios</h4>
-            <p class="light-swiss">La Escuela Técnica N.º 3 se enfoca en las tecnicaturas de Programación y Multimedios.
-                <br>
+            <p class="light-swiss justificado parrafo">
+                La Escuela Técnica N.º 3 se enfoca en las tecnicaturas de Programación y Multimedios.
+            </p>
+            <p class="light-swiss justificado parrafo">    
                 En Programación, los estudiantes se forman en lógica computacional, desarrollo web, aplicaciones, bases
                 de datos y software orientado a soluciones prácticas.
-                <br>
+            </p>    
+            <p class="light-swiss justificado parrafo">    
                 La tecnicatura en Multimedios integra diseño digital, producción audiovisual, animación, edición y
                 comunicación visual.
                 Ambas orientaciones combinan creatividad y tecnología, aportando herramientas clave para proyectos
@@ -139,11 +148,13 @@ include __DIR__ . '/componentes/header.php';
 
     <div class="contenedor-desarrollo">
         <h1 class="nulshock media-negrita color-primario">PROYECTO EN COLABORACIÓN CON YPF Y LA UNAJ</h1>
-        <p class="light-swiss">Este proyecto fue desarrollado en colaboración con YPF como parte de una iniciativa
+        <p class="light-swiss justificado parrafo">
+            Este proyecto fue desarrollado en colaboración con YPF como parte de una iniciativa
             orientada a la innovación tecnológica y la transición hacia energías más limpias.
             El trabajo conjunto permitió integrar conocimientos de distintas áreas técnicas para dar solución a
             problemas reales vinculados a la generación, monitoreo y optimización del uso energético.
-            <br>
+        </p>
+        <p class="light-swiss justificado parrafo">
             A través de esta articulación, los estudiantes aplicaron saberes prácticos, diseñaron prototipos funcionales
             y trabajaron con estándares industriales que enriquecen su formación profesional.
             La colaboración con YPF no solo fortaleció el aprendizaje técnico, sino que también impulsó el espíritu de
@@ -157,23 +168,25 @@ include __DIR__ . '/componentes/header.php';
 
 <section class="logos-integrantes">
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-ypf.webp">
+        <img class="borde-redondeado logo-institucional" src="<?= $base ?>/css/recursos/img/Logo-ypf.webp">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-unaj.webp">
+        <img class="borde-redondeado logo-institucional" src="<?= $base ?>/css/recursos/img/Logo-unaj.webp">
+    </div>
+    
+    <div class="cont-img borde-redondeado">
+        <img class="logo-tec3" src="<?= $base ?>/css/recursos/img/Logo-tecnica-3.png">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-1.jpeg">
+        <img class="logo-tec1" src="<?= $base ?>/css/recursos/img/Logo-tecnica-1.jpeg">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-2.jpeg">
+        <img class="logo-tec2" src="<?= $base ?>/css/recursos/img/Logo-tecnica-2.png">
     </div>
-    <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-3.jpg">
-    </div>
+    
 
 </section>
 <?php include __DIR__ . '/componentes/footer.php'; ?>

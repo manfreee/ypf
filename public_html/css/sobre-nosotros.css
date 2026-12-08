@@ -225,10 +225,6 @@
     gap: 3rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
 
-.section-escuela h1 { /* Inicia los estilos del selector '.section-escuela h1'. */
-    max-width: 50rem; /* Define la propiedad CSS 'max-width' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
 .section-escuela .contenedor-informacion { /* Inicia los estilos del selector '.section-escuela .contenedor-informacion'. */
     display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
     grid-template-columns: .45fr .55fr; /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
@@ -380,9 +376,6 @@
     } /* Cierra el bloque de reglas CSS actual. */
 } /* Cierra el bloque de reglas CSS actual. */
 
-
-
-
 .logos-integrantes { /* Inicia los estilos del selector '.logos-integrantes'. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
     flex-wrap: wrap; /* Define la propiedad CSS 'flex-wrap' con el valor indicado. */
@@ -402,5 +395,17 @@
 .logos-integrantes .cont-img img { /* Inicia los estilos del selector '.logos-integrantes .cont-img img'. */
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
     height: 100%; /* Define la propiedad CSS 'height' con el valor indicado. */
-    object-fit: cover; /* Define la propiedad CSS 'object-fit' con el valor indicado. */
+    object-fit: contain; /* Muestra el logo completo sin recortarlo. */
 } /* Cierra el bloque de reglas CSS actual. */
+
+.logos-integrantes .cont-img img.logo-institucional {
+    object-fit: cover;
+}
+
+.justificado{
+    text-align:justify;
+}
+
+.parrafo {
+  margin-bottom: 16px;
+}
