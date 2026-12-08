@@ -1,4 +1,10 @@
 <?php
+    // Bloquea el acceso directo por URL si el archivo no fue incluido por otro script PHP
+    if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
+        header("Location: /ypf/public_html/index.php");
+        exit;
+    }
+
     //Inicia la sesión solo cuando todavía no está activa y expone variables
     // Evita iniciar la misma sesión más de una vez.
     if (session_status() === PHP_SESSION_NONE) {
