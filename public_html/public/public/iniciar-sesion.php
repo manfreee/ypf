@@ -128,7 +128,7 @@ if (isset($_POST['iniciar-sesion'])) {
                                 <iconify-icon icon="iconoir:eye" class="input-icon icon-pequenio"></iconify-icon>
                             </button>
                         </div>
-                        <a href="" class="muy-pequenio gris-claro light-swiss">¿Olvidaste tu contraseña?</a>
+                        <a href="solicitar-recuperacion.php" class="muy-pequenio gris-claro light-swiss">¿Olvidaste tu contraseña?</a>
                     </div>
                 </div>
 
