@@ -1,20 +1,19 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
 if (isset($_SESSION['id_usuario'])) {
-
     if ($_SESSION['id_rol'] == 1) {
-        header("Location: admin/panel-admin.php"); 
+        header("Location: " . $base . "/public/public/admin/panel-admin.php");
     } else {
-        header("Location: /index.php");
+        header("Location: " . $base . "/index.php");
     }
     exit();
 }
-
-
-require_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
-
+require_once(__DIR__ . '/../../conexion.php');
 $mensaje_error = "";
 $mensaje_exito = "";
 
@@ -25,35 +24,30 @@ if (isset($_SESSION['mensaje_exito'])) {
 
 if (isset($_POST['iniciar-sesion'])) {
 
-    $email = mysqli_real_escape_string($conexion, $_POST['email']);
-    $contrasena = mysqli_real_escape_string($conexion, $_POST['contrasena']);
+    $email = trim($_POST['email'] ?? '');
+    $contrasena = trim($_POST['contrasena'] ?? '');
 
     if (empty($email) || empty($contrasena)) {
         $mensaje_error = "Error: Ambos campos son obligatorios.";
     } else {
-        // Selecciona todos los campos necesarios
-        $query = "SELECT id_usuario, nombre, apellido, email, contrasena, id_rol FROM usuarios WHERE email = '$email'";
-        $resultado = mysqli_query($conexion, $query);
+        $stmt = mysqli_prepare($conexion, "SELECT id_usuario, nombre, apellido, email, contrasena, id_rol FROM usuarios WHERE email = ?");
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
+        $resultado = mysqli_stmt_get_result($stmt);
 
-        if (mysqli_num_rows($resultado) == 1) {
+        if ($resultado && mysqli_num_rows($resultado) === 1) {
             $usuario = mysqli_fetch_assoc($resultado);
-
             $contrasena_bd = $usuario['contrasena'];
 
-            // doble verif hash y texto sin hash
             $password_correcta = false;
 
-            // 1. Si la contraseña está hasheada (usa $2y$ al inicio)
             if (password_verify($contrasena, $contrasena_bd)) {
                 $password_correcta = true;
-            } 
-            // 2. Si NO está hasheada lo compara directo ( se podria solucionar hashando todas las contraseñas viejardas)
-            else if ($contrasena === $contrasena_bd) {
+            } else if ($contrasena === $contrasena_bd) {
                 $password_correcta = true;
             }
-
             if ($password_correcta) {
-
+                session_regenerate_id(true);
                 $_SESSION['id_usuario'] = $usuario['id_usuario'];
                 $_SESSION['nombre'] = $usuario['nombre'];
                 $_SESSION['apellido'] = $usuario['apellido'];
@@ -61,37 +55,35 @@ if (isset($_POST['iniciar-sesion'])) {
                 $_SESSION['id_rol'] = $usuario['id_rol'];
 
                 if ($usuario['id_rol'] == 1) {
-                    header("Location: /index.php");
+                    header("Location: " . $base . "/public/public/admin/panel-admin.php");
                 } else {
-                    header("Location: /index.php");
+                    header("Location: " . $base . "/index.php");
                 }
                 exit();
-
             } else {
                 $mensaje_error = "Error: El correo electrónico o la contraseña son incorrectos.";
             }
-
         } else {
             $mensaje_error = "Error: El correo electrónico o la contraseña son incorrectos.";
         }
-
+        mysqli_stmt_close($stmt);
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/autenticacion.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
     <title>NecoTracking - Iniciar Sesión</title>
 </head>
 
 <body>
     <main>
+        <!-- Fondo decorativo y formulario principal de inicio de sesión. -->
         <div class="contenedor-principal">
             <div class="circulo uno"></div>
             <div class="circulo dos"></div>
@@ -101,19 +93,17 @@ if (isset($_POST['iniciar-sesion'])) {
                     <span class="texto grande color-blanco ethnocentric">Iniciar</span>
                     <span class="linea"></span>
                 </div>
+                
                 <div class="fila">
                     <span class="linea"></span>
                     <span class="texto grande color-blanco ethnocentric">Sesión</span>
                 </div>
             </div>
 
-
             <form class="borde-redondeado shadow formulario form-iniciar-sesion" method="POST" action="iniciar-sesion.php">
-
                 <h4 class="titulo-form color-primario nulshock">Iniciar sesión</h4>
 
                 <div class="form-cuerpo">
-                    <!-- Contenedor para mostrar mensaje de éxito -->
                     <?php if (!empty($mensaje_exito)): ?>
                         <div class="contenedor-texto pequenio media-negrita texto-centrado color-exito">
                             <p class="muy-pequenio color-exito"><?php echo htmlspecialchars($mensaje_exito); ?></p>
@@ -139,7 +129,6 @@ if (isset($_POST['iniciar-sesion'])) {
                     </div>
                 </div>
 
-                <!-- Contenedor para mostrar mensajes de error -->
                 <div class="contenedor-texto">
                     <?php if (!empty($mensaje_error)): ?>
                         <p class="muy-pequenio negrita-swiss color-error"><?php echo htmlspecialchars($mensaje_error); ?></p>
@@ -158,8 +147,7 @@ if (isset($_POST['iniciar-sesion'])) {
             </form>
         </div>
     </main>
-    <script src="/js/visualizarContrasenia.js"></script>
-
+    <!-- Permite alternar la visibilidad del campo de contraseña. -->
+    <script src="<?= $base ?>/js/visualizarContrasenia.js"></script>
 </body>
-
 </html>

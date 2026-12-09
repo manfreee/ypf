@@ -1,10 +1,18 @@
 <?php
-session_start();
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
-include_once($_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php');
+/*Obtiene el producto desde la base de datos, muestra su información,
+  permite seleccionar la cantidad y el servicio opcional, y envía la
+  selección al carrito mediante una solicitud POST.*/
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
-$id_producto = 1;
+include_once(__DIR__ . '/../../conexion.php');
+include_once(__DIR__ . '/componentes/header.php');
+
+// Recibe el ID por GET (ej: tienda.php?id=2), si no viene nada usa el 1 por defecto
+$id_producto = isset($_GET['id']) ? (int)$_GET['id'] : (isset($_GET['id_producto']) ? (int)$_GET['id_producto'] : 1);
 
 // Consulta del producto
 $stmt = $conexion->prepare("
@@ -17,19 +25,20 @@ $stmt->execute();
 $resultado = $stmt->get_result();
 $producto = $resultado->fetch_assoc();
 
+if (!$producto) {
+    echo "<div class='cont'><p>El producto solicitado no está disponible.</p></div>";
+    include_once(__DIR__ . '/componentes/footer.php');
+    exit();
+}
 
-$imagen = "/css/recursos/img/productos/" . $producto['imagen'];
-$stmt->close()
-    ?>
-
-
-
-<link rel="stylesheet" href="/css/tienda.css">
+$imagen = $base . "/css/recursos/img/productos/" . $producto['imagen'];
+$stmt->close();
+?>
+<link rel="stylesheet" href="<?= $base ?>/css/tienda.css">
 <!-- <header class="tienda-header">
         <h1>Nuestros Productos</h1>
         <?php
-
-        $items_en_carrito = isset($_SESSION['carrito']) ? count($_SESSION['carrito']) : 0;
+            $items_en_carrito = isset($_SESSION['carrito']) ? count($_SESSION['carrito']) : 0;
         ?>
         <a href="carrito.php" class="btn-carrito">Ver Carrito (<?php echo $items_en_carrito; ?>)</a>
     </header> -->
@@ -69,8 +78,9 @@ $stmt->close()
             </div>
             <p class="pequenio texto-modulo"> <?= nl2br(htmlspecialchars($producto['descripcion'])) ?></p>
         </div>
-        <form class="form-carrito" action="/public/usuarios/carrito.php" method="POST">
+        <form class="form-carrito" action="<?= $base ?>/public/public/usuarios/carrito.php" method="POST">
 
+            <!-- Los valores permiten al carrito identificar y calcular el producto seleccionado. -->
             <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">
             <input type="hidden" name="nombre" value="<?php echo htmlspecialchars($producto['nombre']); ?>">
             <input type="hidden" name="precio" value="<?php echo $producto['precio']; ?>">
@@ -89,6 +99,7 @@ $stmt->close()
                 </label>
             </div>
 
+            <!-- La cantidad se limita al stock disponible. -->
             <div class="elegir-cantidad">
                 <p class="btn-cantidad sumar" id="restar">-</p>
                 <input class="btn-cantidad" type="tel" id="cantidad-producto" name="cantidad" value="1" min="1"
@@ -158,9 +169,10 @@ $stmt->close()
     </div>
 </section>
 
-<script src="/js/agregar-cantidad.js"></script>
+<script src="<?= $base ?>/js/agregar-cantidad.js"></script>
 
 <script>
+    // Permite cambiar la imagen principal al seleccionar una miniatura.
     document.addEventListener("DOMContentLoaded", () => {
         const imagenPrincipal = document.querySelector(".imagenes-modulo .imagen img");
         const subImagenes = document.querySelectorAll(".contenedor-imagenes .sub-imagen img");
@@ -174,4 +186,4 @@ $stmt->close()
     });
 </script>
 
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/componentes/footer.php'; ?>

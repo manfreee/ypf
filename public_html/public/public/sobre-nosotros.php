@@ -1,7 +1,9 @@
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; ?>
+<?php
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+include __DIR__ . '/componentes/header.php';
+?>
 
-<link rel="stylesheet" href="/css/sobre-nosotros.css">
-
+<link rel="stylesheet" href="<?= $base ?>/css/sobre-nosotros.css">
 <header class="header-sobre-nosotros">
     <div class="subtitulo">
         <div class="fila arriba">
@@ -14,6 +16,7 @@
     </div>
 </header>
 
+<!-- Resumen del equipo y explicación del proyecto educativo. -->
 <section class="section-uno">
     <div class="contenedor-personas">
         <h5 class="color-primario nulshock">Detras Hay Un Gran Equipo De Trabajo</h5>
@@ -22,39 +25,45 @@
                 <h6 class="color-blanco negrita-swiss">Personas que trabajaron</h6>
                 <p class="color-blanco negrita-swiss grande nulshock">34</p>
             </div>
+
             <div class="tarjeta borde-redondeado">
                 <h6 class="color-blanco negrita-swiss">Horas trabajadas</h6>
                 <p class="color-blanco negrita-swiss grande nulshock">120</p>
             </div>
+
             <div class="tarjeta borde-redondeado">
                 <h6 class="color-blanco negrita-swiss">Total de alumnos</h6>
                 <p class="color-blanco negrita-swiss grande nulshock">30</p>
             </div>
+
             <div class="tarjeta borde-redondeado">
                 <h6 class="color-blanco negrita-swiss">Total profesores</h6>
                 <p class="color-blanco negrita-swiss grande nulshock">4</p>
             </div>
         </div>
     </div>
+
     <div class="contenedor-informacion borde-redondeado">
         <div class="cont-img borde-redondeado">
-            <img src="/css/recursos/img/vista-aerea-de-necochea.webp">
+            <img src="<?= $base ?>/css/recursos/img/vista-aerea-de-necochea.webp">
         </div>
+
         <p class="pequenio">Somos un equipo formado por tres Escuelas Técnicas de Necochea, unidas por un mismo
             objetivo: impulsar la innovación tecnológica y la transición energética.
             <br>
-            En este proyecto integramos el trabajo conjunto de seis tecnicaturas: Energías Renovables, Electrónica,
-            Maestro Mayor de Obras, Electromecánica, Multimedios y Programación. Cada una aporta su conocimiento para
+            En este proyecto integramos el trabajo conjunto de seis tecnicaturas: Programación, Multimedios, Electrónica,
+            Maestro Mayor de Obras, Electromecánica y Energías Renovables. Cada una aporta su conocimiento para
             desarrollar soluciones tecnológicas reales y sustentables.
         </p>
     </div>
 </section>
 
+<!-- Información y especialidades de la Escuela Técnica N° 1. -->
 <section class="section-escuela azul">
     <h1 class="nulshock media-negrita">Técnica N°1 Ing. Mario A. El Puerto</h1>
     <div class="contenedor-informacion">
         <div class="cont-img">
-            <img src="/css/recursos/img/Tecnica-1.jpeg">
+            <img src="<?= $base ?>/css/recursos/img/Tecnica-1.jpeg">
         </div>
         <div class="contenedor-desarrollo">
             <h4 class="rockstart media-negrita">Formación en Electrónica y Energías Renovables</h4>
@@ -74,6 +83,7 @@
     </div>
 </section>
 
+<!-- Información y especialidades de la Escuela Técnica N° 2. -->
 <section class="section-escuela blanco">
     <h1 class="nulshock media-negrita">Técnica N°2 GRAL MARIANO NECOCHEA</h1>
     <div class="contenedor-informacion contrario">
@@ -94,16 +104,17 @@
             </p>
         </div>
         <div class="cont-img">
-            <img src="/css/recursos/img/Tecnica-2.jpeg">
+            <img src="<?= $base ?>/css/recursos/img/Tecnica-2.jpeg">
         </div>
     </div>
 </section>
 
+<!-- Información y especialidades de la Escuela Técnica N° 3. -->
 <section class="section-escuela azul">
     <h1 class="nulshock media-negrita">Técnica N°3 NIKOLA TESLA</h1>
     <div class="contenedor-informacion">
         <div class="cont-img">
-            <img src="/css/recursos/img/Tecnica-3.jpeg">
+            <img src="<?= $base ?>/css/recursos/img/Tecnica-3.jpeg">
         </div>
         <div class="contenedor-desarrollo">
             <h4 class="rockstart media-negrita">Orientación en Programación y Multimedios</h4>
@@ -123,6 +134,7 @@
 </section>
 
 
+<!-- Descripción de la colaboración institucional con YPF y la UNAJ. -->
 <section class="section-ypf">
 
     <div class="contenedor-desarrollo">
@@ -139,29 +151,29 @@
         </p>
     </div>
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/ypf.jpeg">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/ypf.jpeg">
     </div>
 </section>
 
 <section class="logos-integrantes">
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/Logo-ypf.webp">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-ypf.webp">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/Logo-unaj.webp">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-unaj.webp">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/Logo-tecnica-1.jpeg">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-1.jpeg">
     </div>
 
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/Logo-tecnica-2.jpeg">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-2.jpeg">
     </div>
     <div class="cont-img borde-redondeado">
-        <img class="borde-redondeado" src="/css/recursos/img/Logo-tecnica-3.jpg">
+        <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/Logo-tecnica-3.jpg">
     </div>
 
 </section>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/componentes/footer.php'; ?>

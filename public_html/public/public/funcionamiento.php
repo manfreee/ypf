@@ -1,10 +1,14 @@
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; ?>
+<?php
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+include __DIR__ . '/componentes/header.php';
+?>
 
-<link rel="stylesheet" href="/css/funcionamiento.css">
+<link rel="stylesheet" href="<?= $base ?>/css/funcionamiento.css">
 
+<!-- Presentación principal. -->
 <header class="header-funcionamiento">
     <div class="cont-img">
-        <img src="/css/recursos/img/panel-1.v4.png">
+        <img src="<?= $base ?>/css/recursos/img/panel-1.v4.png">
     </div>
     <div class="contenedor-textos">
         <p class="grande ethnocentric color-blanco titulo-principal">CONOCÉ LA ENERGÍA AZUL</p>
@@ -15,10 +19,11 @@
     </div>
 </header>
 
+<!-- Beneficios generales  -->
 <section class="contenedor-informacion-general">
     <div class="contenedor-izquierda">
         <div class="borde-redondeado cont-img">
-            <img class="borde-redondeado" src="/css/recursos/img/paneles-funcionamiento.jpg">
+            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/paneles-funcionamiento.jpg">
         </div>
         <div class="contenedor-texto">
             <p class="color-primario nulshock">BENEFICIOS DE LA ENERGIA RENOVABLE:</p>
@@ -46,11 +51,12 @@
         </div>
 
         <div class="borde-redondeado cont-img">
-            <img class="borde-redondeado" src="/css/recursos/img/paneles-funcionamiento-2.jpg">
+            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/paneles-funcionamiento-2.jpg">
         </div>
     </div>
 </section>
 
+<!-- Características principales del módulo solar y de su funcionamiento. -->
 <section class="section-descripcion-modulo">
     <div class="contenedor-izquierda">
         <div class="tarjeta">
@@ -71,7 +77,7 @@
     </div>
     <div class="contenedor-principal">
         <div class="cont-img">
-            <img src="/css/recursos/img/panel-1.v3.png">
+            <img src="<?= $base ?>/css/recursos/img/panel-1.v3.png">
         </div>
     </div>
     <div class="contenedor-derecha">
@@ -95,13 +101,14 @@
 
 </section>
 
-
+<!-- Funciones disponibles desde la plataforma web. -->
 <section class="sitio-web">
     <div class="subtitulo">
         <p class="texto grande nulshock media-negrita color-secundario">Monitoreo por sitio web</p>
         <p>Desde nuestra plataforma online podés consultar toda la información de tus módulos, configurar sensores y revisar el historial energético de cada instalación. Todo en un entorno claro, seguro y fácil de usar.</p>
     </div>
     <div class="contenedor-informacion">
+        <!-- Cards que describen una acción o la información disponible para el usuario. -->
         <div class="contenedor-izquierda">
             <div class="tarjeta">
                 <iconify-icon icon="solar:cloud-download-bold" class="icon color-blanco icon-h3"></iconify-icon>
@@ -127,8 +134,10 @@
             </div>
         </div>
         <div class="cont-img">
-            <img src="/css/recursos/img/Group 9.png">
+            <img src="<?= $base ?>/css/recursos/img/Group 9.png">
         </div>
     </div>
 </section>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+
+<!-- Inlcuir el footer-->
+<?php include __DIR__ . '/componentes/footer.php'; ?>

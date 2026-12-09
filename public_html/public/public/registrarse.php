@@ -1,52 +1,81 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
+// Carga la conexión a la base de datos
+require_once(__DIR__ . '/../../conexion.php');
+
+// Mensaje que se mostrará en el formulario cuando ocurra un error
 $mensaje = "";
 
+// Procesa el formulario únicamente cuando se pulsa el botón de registro
 if (isset($_POST['registrarse'])) {
 
-    $nombre = mysqli_real_escape_string($conexion, $_POST['nombre']);
-    $apellido = mysqli_real_escape_string($conexion, $_POST['apellido']);
-    $pais = mysqli_real_escape_string($conexion, $_POST['pais']);
-    $provincia = mysqli_real_escape_string($conexion, $_POST['provincia']);
-    $localidad = mysqli_real_escape_string($conexion, $_POST['localidad']);
-    $email = mysqli_real_escape_string($conexion, $_POST['email']);
-    $contrasena = mysqli_real_escape_string($conexion, $_POST['contrasena']);
+    $nombre = trim($_POST['nombre'] ?? '');
+    $apellido = trim($_POST['apellido'] ?? '');
+    $pais = trim($_POST['pais'] ?? '');
+    $provincia = trim($_POST['provincia'] ?? '');
+    $localidad = trim($_POST['localidad'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $contrasena = trim($_POST['contrasena'] ?? '');
 
+    // Comprueba los campos obligatorios y el formato del correo electrónico
     if (empty($nombre) || empty($apellido) || empty($email) || empty($contrasena)) {
         $mensaje = "Error: Todos los campos marcados son obligatorios.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $mensaje = "Error: El formato del correo electrónico no es válido.";
     } else {
-        $query_check_email = "SELECT id_usuario FROM usuarios WHERE email = '$email'";
-        $result_email = mysqli_query($conexion, $query_check_email);
+        // Consulta preparada para verificar la existencia del email
+        $stmt_email = mysqli_prepare($conexion, "SELECT id_usuario FROM usuarios WHERE email = ?");
+        mysqli_stmt_bind_param($stmt_email, "s", $email);
+        mysqli_stmt_execute($stmt_email);
+        $result_email = mysqli_stmt_get_result($stmt_email);
 
-        if (mysqli_num_rows($result_email) > 0) {
+        if ($result_email && mysqli_num_rows($result_email) > 0) {
             $mensaje = "Error: El correo electrónico ya está en uso. Por favor, elige otro.";
+            mysqli_stmt_close($stmt_email);
         } else {
+            mysqli_stmt_close($stmt_email);
             $contrasena_hash = password_hash($contrasena, PASSWORD_DEFAULT);
 
+            // La transacción permite confirmar o deshacer el registro como una sola operación.
             mysqli_begin_transaction($conexion);
-
             try {
-                $query_insert_user = "INSERT INTO usuarios (nombre, apellido, email, contrasena, localidad, provincia, pais, id_rol) VALUES ('$nombre', '$apellido', '$email', '$contrasena_hash', '$localidad', '$provincia', '$pais', 2)";
-                $result_insert_user = mysqli_query($conexion, $query_insert_user);
+                // Consulta preparada para la inserción
+                $stmt_insert = mysqli_prepare(
+                    $conexion, 
+                    "INSERT INTO usuarios (nombre, apellido, email, contrasena, localidad, provincia, pais, id_rol) VALUES (?, ?, ?, ?, ?, ?, ?, 2)"
+                );
+                
+                mysqli_stmt_bind_param(
+                    $stmt_insert, 
+                    "sssssss", 
+                    $nombre, 
+                    $apellido, 
+                    $email, 
+                    $contrasena_hash, 
+                    $localidad, 
+                    $provincia, 
+                    $pais
+                );
 
-                if (!$result_insert_user) {
+                if (!mysqli_stmt_execute($stmt_insert)) {
                     throw new Exception("Error al crear el usuario.");
                 }
 
+                mysqli_stmt_close($stmt_insert);
                 mysqli_commit($conexion);
 
+                // guarda el mensaje en la sesión para mostrarlo en la página de inicio de sesión
                 $_SESSION['mensaje_exito'] = "¡Registro completado con éxito! Ahora puedes iniciar sesión.";
-                header("Location: iniciar-sesion.php");
+                header("Location: " . $base . "/public/public/iniciar-sesion.php");
                 exit();
-
-            } catch (Exception $e) {
+            }   catch (Exception $e) {
+                // Si falla la inserción, revierte cualquier cambio de la transacción
                 mysqli_rollback($conexion);
-                var_dump($query_insert_user);
                 $mensaje = "Error en el registro: No se pudieron completar todas las operaciones. Inténtelo de nuevo.";
             }
         }
@@ -55,37 +84,34 @@ if (isset($_POST['registrarse'])) {
 ?>
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--  estilo utilizado por el formulario -->
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="/css/general.css">
-    <link rel="stylesheet" href="/css/autenticacion.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/general.css">
+    <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
     <title>NecoTracking - Registro</title>
 </head>
-
 <body>
     <main>
         <div class="contenedor-principal">
             <div class="circulo uno"></div>
             <div class="circulo dos"></div>
-
             <div class="contenedor-letras">
                 <div class="fila">
                     <span class="texto grande color-blanco ethnocentric subrayado">Registro</span>
                 </div>
             </div>
-
+            <!-- Formulario de creación de cuenta que se envia a este mismo archivo mediante POST -->
             <form class="borde-redondeado shadow formulario form-iniciar-sesion" method="POST" action="registrarse.php">
                 <h4 class="titulo-form color-primario nulshock">Registrarse</h4>
-
                 <div class="form-cuerpo">
+                    
                     <div class="contenedor-dividido">
                         <div class="input-grupo">
                             <div class="contenedor-input">
                                 <iconify-icon icon="solar:user-bold" class="input-icon color-primario icon-h6"></iconify-icon>
-                                <!-- Mantiene el valor si hay un error -->
                                 <input required placeholder="Nombre" name="nombre" class="form-input" type="text" autocomplete="off" value="<?= htmlspecialchars($_POST['nombre'] ?? '') ?>" />
                             </div>
                         </div>
@@ -139,10 +165,9 @@ if (isset($_POST['registrarse'])) {
                     </div>
                 </div>
 
-                <!-- Contenedor para mostrar mensajes de error -->
                 <div class="contenedor-texto">
                     <?php if (!empty($mensaje)): ?>
-                        <p class="muy-pequenio negrita-swiss color-error"><?php echo $mensaje; ?></p>
+                        <p class="muy-pequenio negrita-swiss color-error"><?php echo htmlspecialchars($mensaje); ?></p>
                     <?php endif; ?>
                 </div>
 
@@ -156,9 +181,8 @@ if (isset($_POST['registrarse'])) {
                     </a>
                 </div>
             </form>
-
         </div>
     </main>
+    <script src="<?= $base ?>/js/visualizarContrasenia.js"></script>
 </body>
-
 </html>

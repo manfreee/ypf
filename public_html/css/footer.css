@@ -81,7 +81,10 @@
 
 } /* Cierra el bloque de reglas CSS actual. */
 
-
+.footer b {
+    display: block;
+    text-align: center;
+}
 
 @media (max-width:960px) { /* Inicia los estilos del selector '@media (max-width:960px)'. */
     

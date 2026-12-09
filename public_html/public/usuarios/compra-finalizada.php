@@ -1,23 +1,33 @@
 <?php 
-include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php';
-include_once($_SERVER['DOCUMENT_ROOT'] . '/conexion.php');
+/*Procesa y finaliza la compra guardando los datos directamente en la base de datos dentro de una transacción SQL. Se encarga de verificar que el usuario haya iniciado sesión, calcula el total final del pedido (incluyendo envío e impuestos del 21%), registra la venta general en la tabla venta y desglosa cada ítem en la tabla detalle_venta. Una vez guardada la transacción correctamente, vacía el carrito guardado en la sesión y muestra en pantalla un mensaje de confirmación de éxito con opciones para volver al inicio o ir al panel del usuario.*/
 
-// Verificar que el usuario esté autenticado
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
+
+// Verificar que el usuario esté autenticado en el sistema
 if (!isset($_SESSION['id_usuario'])) {
-    header("Location: /public/public/iniciar-sesion.php");
+    header("Location: " . $base . "/public/public/iniciar-sesion.php");
     exit;
 }
 
-// Verificar que haya productos en el carrito
-// if (empty($_SESSION['carrito'])) {
-//     header("Location: /Luminora/carrito");
-//     exit;
-// }
+// Redirigir si el carrito está vacío o no existe para evitar procesamiento erroneo
+if (empty($_SESSION['carrito'])) {
+    header("Location: " . $base . "/public/public/usuarios/configuracion/panel.php");
+    exit;
+}
 
+// Carga del componente de encabezado y la conexión a la base de datos
+include __DIR__ . '/../componentes/header.php';
+include_once(__DIR__ . '/../../../conexion.php');
+
+// Lectura de los datos del usuario y del carrito desde la sesión
 $carrito = $_SESSION['carrito'];
 $id_usuario = $_SESSION['id_usuario'];
 
-// Calcular el total del pedido
+// Calcular el subtotal consultando los precios actuales de cada producto
 $subtotal = 0;
 foreach ($carrito as $item) {
     $stmt = $conexion->prepare("SELECT precio, precio_servicio FROM productos WHERE id_producto = ?");
@@ -26,63 +36,106 @@ foreach ($carrito as $item) {
     $prod = $stmt->get_result()->fetch_assoc();
     $stmt->close();
     
-    $precio_item = $prod['precio'] * $item['cantidad'];
-    if ($item['incluir_servicio']) {
-        $precio_item += $prod['precio_servicio'];
+    if ($prod) {
+        $precio_item = $prod['precio'] * $item['cantidad'];
+        if (!empty($item['incluir_servicio'])) {
+            $precio_item += $prod['precio_servicio'];
+        }
+        $subtotal += $precio_item;
     }
-    $subtotal += $precio_item;
 }
 
+// Definición de costo fijo de envío e impuestos (21%) para obtener el total general
 $envio = 5000;
 $impuestos = $subtotal * 0.21;
 $total = $subtotal + $envio + $impuestos;
 
-// Iniciar transacción
+// Iniciar transacción de base de datos para garantizar integridad en los registros
 $conexion->begin_transaction();
 
 try {
-    // Insertar el pedido
-    $stmt = $conexion->prepare("INSERT INTO venta (id_usuario, total) VALUES (?, ?)");
+    // 1. Insertar el registro de la orden general en la tabla 'venta'
+    $stmt = $conexion->prepare("INSERT INTO venta (fecha_hora, id_usuario, total) VALUES (NOW(), ?, ?)");
     $stmt->bind_param("id", $id_usuario, $total);
     $stmt->execute();
-    $id_pedido = $conexion->insert_id;
+    $id_venta = $conexion->insert_id; // ID generado para la nueva venta
     $stmt->close();
     
-    // Insertar los detalles del pedido
-    $stmt = $conexion->prepare("INSERT INTO detalle_venta (id_venta, id_producto, cantidad, incluir_servicio, precio_unitario) VALUES (?, ?, ?, ?, ?)");
+    // 2. Preparar inserción de cada producto en la tabla 'detalle_venta' adaptada a la BD exacta
+    $stmt_detalle = $conexion->prepare(
+        "INSERT INTO detalle_venta (id_venta, id_producto, cantidad, precio_unitario, incluir_servicio, precio_servicio, subtotal, comprobante, verificado) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    );
     
+    // Preparar actualización de stock
+    $stmt_stock = $conexion->prepare("UPDATE productos SET stock = stock - ? WHERE id_producto = ?");
+
     foreach ($carrito as $item) {
-        // Obtener el precio del producto
+        // Consultar los datos exactos del producto
         $stmt_precio = $conexion->prepare("SELECT precio, precio_servicio FROM productos WHERE id_producto = ?");
         $stmt_precio->bind_param("i", $item['id_producto']);
         $stmt_precio->execute();
         $producto = $stmt_precio->get_result()->fetch_assoc();
         $stmt_precio->close();
         
-        $precio_unitario = $producto['precio'];
-        if ($item['incluir_servicio']) {
-            $precio_unitario += $producto['precio_servicio'];
-        }
+        if (!$producto) continue;
+
+        $precio_unitario = (float)$producto['precio'];
+        $incluir_servicio = !empty($item['incluir_servicio']) ? 1 : 0;
+        $precio_servicio = $incluir_servicio ? (float)$producto['precio_servicio'] : 0.00;
         
-        $stmt->bind_param("iiiid", $id_pedido, $item['id_producto'], $item['cantidad'], $item['incluir_servicio'], $precio_unitario);
-        $stmt->execute();
+        // Subtotal individual por detalle
+        $subtotal_detalle = ($precio_unitario * $item['cantidad']) + $precio_servicio;
+        
+        // Valores por defecto para comprobante y verificado según la BD
+        $comprobante = ''; // MEDIUMBLOB vacío por defecto
+        $verificado = 0;  // Tinyint (No verificado por defecto)
+
+        // Binding con tipos de datos exactos: i (int), d (double/decimal), s (string/blob)
+        // Estructura: id_venta(i), id_producto(i), cantidad(i), precio_unitario(d), incluir_servicio(i), precio_servicio(d), subtotal(d), comprobante(s), verificado(i)
+        $stmt_detalle->bind_param(
+            "iiididdsi", 
+            $id_venta, 
+            $item['id_producto'], 
+            $item['cantidad'], 
+            $precio_unitario, 
+            $incluir_servicio, 
+            $precio_servicio, 
+            $subtotal_detalle, 
+            $comprobante, 
+            $verificado
+        );
+        $stmt_detalle->execute();
+
+        // Actualizar stock disponible
+        $stmt_stock->bind_param("ii", $item['cantidad'], $item['id_producto']);
+        $stmt_stock->execute();
     }
-    $stmt->close();
     
-    // Confirmar la transacción
+    $stmt_detalle->close();
+    $stmt_stock->close();
+    
+    // Confirmar y aplicar todos los cambios de la transacción
     $conexion->commit();
     
-    // Limpiar el carrito después de guardar el pedido
+    // Vaciar el carrito de la sesión tras completar la compra con éxito
     $_SESSION['carrito'] = [];
     
 } catch (Exception $e) {
-    // Revertir la transacción en caso de error
-    $conexion->rollback();
-    die("Error al procesar el pedido: " . $e->getMessage());
+    // Si ocurre algún fallo, revertir todos los registros creados para evitar datos corruptos
+    if (isset($conexion)) {
+        $conexion->rollback();
+    }
+    error_log("Error al procesar la compra: " . $e->getMessage());
+    die("Error al procesar el pedido. Por favor, intenta de nuevo o ponte en contacto con soporte.");
 }
 ?>
-<link rel="stylesheet" href="/css/compra-finalizada.css">
+
+<!-- Enlace al archivo CSS específico para la pantalla de confirmación -->
+<link rel="stylesheet" href="<?= $base ?>/css/compra-finalizada.css">
+
 <main class="contenedor-compra-finalizada">
+    <!-- Tarjeta visual con mensaje de éxito de compra -->
     <div class="tarjeta-confirmacion">
         <div class="icono-exito">
             <iconify-icon icon="mdi:check-circle" class="color-primario icon-grande"></iconify-icon>
@@ -91,14 +144,18 @@ try {
         <p class="texto-confirmacion">
             Tu pedido ha sido procesado correctamente. Recibirás un correo electrónico con los detalles de tu compra.
         </p>
+        
+        <!-- Botones de navegación para redirigir al usuario -->
         <div class="contenedor-botones">
-            <a href="/index.php" class="btn btn-primario">
+            <a href="<?= $base ?>/index.php" class="btn btn-primario">
                 <p class="color-blanco pequenio">Volver al inicio</p>
             </a>
-            <a href="/public/usuarios/panel-control.php" class="btn btn-secundario">
+            <a href="<?= $base ?>/public/public/usuarios/configuracion/panel.php" class="btn btn-secundario">
                 <p class="pequenio">Ver mi panel</p>
             </a>
         </div>
     </div>
 </main>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+
+<!-- Carga del pie de página global -->
+<?php include __DIR__ . '/../componentes/footer.php'; ?>
