@@ -1,9 +1,9 @@
 <?php
 /*Este script es el gestor de módulos fotovoltaicos/solares (modulos.php). Cumple una doble función: consulta y prepara la información de los módulos del usuario trayendo las últimas lecturas de sensores (tensión, corriente, potencia) para dibujarlos en tarjetas interactivas, y por otro lado, procesa el alta de un nuevo módulo validando la duplicidad del número de serie, aplicando la función configuracionInicialModulo() y renderizando la ventana flotante para ingresar dicho código.*/
 // Incluye las dependencias necesarias: conexión, función de inicialización y control de sesión
-require_once __DIR__ . '/../../../../conexion.php';
+require_once __DIR__ . '/../../../conexion.php';
 require_once __DIR__ . '/../funciones/configuracion-inicial-modulo.php';
-require_once __DIR__ . '/../../funciones/session.php';
+require_once __DIR__ . '/../../public/funciones/session.php';
 
 $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 

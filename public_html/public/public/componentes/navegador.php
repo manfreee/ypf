@@ -20,11 +20,11 @@ $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/
         <?php if ($sesion_activa): ?>
             <!-- Estos accesos aparecen en la versión móvil cuando hay una sesión activa. -->
             <div class="contenedor-btns-responsive oculto">
-                <a href="<?= $base ?>/public/public/usuarios/perfil-usuario.php">
+                <a href="<?= $base ?>/public/usuarios/perfil-usuario.php">
                     <iconify-icon icon="solar:user-bold" class="icon icon-h6 color-blanco"></iconify-icon>
                 </a>
 
-                <a href="<?= $base ?>/public/public/usuarios/carrito.php">
+                <a href="<?= $base ?>/public/usuarios/carrito.php">
                     <iconify-icon icon="mynaui:shopping-bag-solid" class="icon icon-h6 color-blanco"></iconify-icon>
                 </a>
             </div>
@@ -57,11 +57,11 @@ $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/
     <!-- Accesos de perfil y carrito para usuarios autenticados en escritorio. -->
     <div class="cont-btns">
         <?php if ($sesion_activa): ?>
-            <a href="<?= $base ?>/public/public/usuarios/perfil-usuario.php">
+            <a href="<?= $base ?>/public/usuarios/perfil-usuario.php">
                 <iconify-icon icon="solar:user-bold" class="icon icon-h6 color-blanco"></iconify-icon>
             </a>
 
-            <a href="<?= $base ?>/public/public/usuarios/carrito.php">
+            <a href="<?= $base ?>/public/usuarios/carrito.php">
                 <iconify-icon icon="mynaui:shopping-bag-solid" class="icon icon-h6 color-blanco"></iconify-icon>
             </a>
         <?php endif; ?>

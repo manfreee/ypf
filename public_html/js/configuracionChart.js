@@ -1,3 +1,5 @@
+const BASE_URL = window.location.pathname.includes('/ypf/public_html') ? '/ypf/public_html' : '';
+
 document.addEventListener("DOMContentLoaded", function(){
     const chartEl = document.querySelector("#chartDetallado");
 
@@ -18,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function(){
     // Actualización cada 10s
     setInterval(async ()=>{
         try{
-            const res = await fetch(`/public/usuarios/getUltimosRegistros.php?id_modulo=${window.id_modulo}&limite=20`);
+            const res = await fetch(`${BASE_URL}/public/usuarios/getUltimosRegistros.php?id_modulo=${window.id_modulo}&limite=20`);
             const data = await res.json();
             if(data.datos){
                 chart.updateOptions({
@@ -29,9 +31,3 @@ document.addEventListener("DOMContentLoaded", function(){
         }catch(e){ console.error("Error actualizando datos:",e); }
     },10000);
 });
-
-
-
-
-
-

@@ -1,3 +1,5 @@
+const BASE_URL = window.location.pathname.includes('/ypf/public_html') ? '/ypf/public_html' : '';
+
 document.addEventListener('DOMContentLoaded', function() {
     const productosEspecificos = document.querySelectorAll('.producto-especifico');
     
@@ -13,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // ============================================
         function actualizarCantidad(nuevaCantidad) {
-            fetch('/Luminora/php/funciones/actualizar-cantidad.php', {
+            fetch(`${BASE_URL}/public/usuarios/funciones/carrito-cantidad.php`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

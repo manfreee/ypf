@@ -7,7 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
-include_once(__DIR__ . '/../../../../conexion.php');
+include_once(__DIR__ . '/../../../conexion.php');
 
 // Verificar si el usuario está autenticado
 if (!isset($_SESSION['id_usuario'])) {
