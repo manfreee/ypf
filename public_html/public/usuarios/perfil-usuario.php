@@ -15,7 +15,7 @@ if (!isset($_SESSION['id_usuario'])) {
 }
 
 // Incluye el encabezado global de la aplicación web
-include __DIR__ . '/../componentes/header.php';
+include __DIR__ . '/../public/componentes/header.php';
 ?>
 <!-- Enlaces a las hojas de estilo CSS para el diseño del panel de usuario y formularios -->
 <link rel="stylesheet" href="<?= $base ?>/css/configuracion.css">
@@ -58,9 +58,8 @@ include __DIR__ . '/../componentes/header.php';
 
 <!-- Scripts de JavaScript encargados de gestionar los eventos de interacción, modales y llamadas AJAX -->
 <script src="<?= $base ?>/js/configuracion.js"></script>
-<script src="<?= $base ?>/js/mostrarModificar.js"></script>
 <script src="<?= $base ?>/js/mostrar-flotante.js"></script>
 <script src="<?= $base ?>/js/modificar.js"></script>
 
 <!-- Carga del componente de pie de página global -->
-<?php include __DIR__ . '/../componentes/footer.php'; ?>
+<?php include __DIR__ . '/../public/componentes/footer.php'; ?>

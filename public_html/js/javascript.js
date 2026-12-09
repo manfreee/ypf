@@ -1,3 +1,5 @@
+const BASE_URL = window.location.pathname.includes('/ypf/public_html') ? '/ypf/public_html' : '';
+
 const ctx = document.getElementById('miGrafico').getContext('2d');
         const chart = new Chart(ctx, {
             type: 'line',
@@ -58,7 +60,7 @@ const ctx = document.getElementById('miGrafico').getContext('2d');
 
         async function actualizarDatos() {
             try {
-                const respuesta = await fetch('PHP/datos_json.php');
+                const respuesta = await fetch(`${BASE_URL}/datos_json.php`);
                 const datos = await respuesta.json();
 
                 chart.data.labels = datos.map(d => d.fecha_hora);

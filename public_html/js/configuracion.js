@@ -1,3 +1,5 @@
+const BASE_URL = window.location.pathname.includes('/ypf/public_html') ? '/ypf/public_html' : '';
+
 document.addEventListener("DOMContentLoaded", () => {
     const contenedorConfiguracion = document.querySelector(".configuracion");
     const seccionEspecifica = document.querySelector(".seccion-configuracion-especifica");
@@ -21,16 +23,19 @@ document.addEventListener("DOMContentLoaded", () => {
         const item = e.target.closest(".eleccion-configuracion");
         if (!item) return;
 
+        // Si no tiene data-config-id (ej: Cerrar sesión), dejar que navegue normal
+        const opcion = item.dataset.configId;
+        if (!opcion) return;
+
         // Quitar selección anterior
         document.querySelectorAll(".eleccion-configuracion").forEach(el =>
             el.classList.remove("seleccionado")
         );
         item.classList.add("seleccionado");
 
-        const opcion = item.dataset.configId;
         seccionEspecifica.innerHTML = `<p class="pequenio color-gris">Cargando...</p>`;
 
-        fetch(`/public/usuarios/configuracion-eleccion.php?opcion=${encodeURIComponent(opcion)}`)
+        fetch(`${BASE_URL}/public/usuarios/configuracion-eleccion.php?opcion=${encodeURIComponent(opcion)}`)
             .then(r => r.text())
             .then(html => {
                 seccionEspecifica.innerHTML = html;
@@ -52,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             if (!tarjeta) return;
                             const idModulo = tarjeta.dataset.id;
                             if (!idModulo) return;
-                            window.location.href = `/public/usuarios/panel-control.php?id_modulo=${encodeURIComponent(idModulo)}`;
+                            window.location.href = `${BASE_URL}/public/usuarios/panel-control.php?id_modulo=${encodeURIComponent(idModulo)}`;
                         });
                     }
                 }
@@ -65,7 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Cargar la sección por defecto (solo desktop)
     if (!esMobile()) {
-        fetch("/public/usuarios/configuracion-eleccion.php?opcion=cuenta")
+        fetch(`${BASE_URL}/public/usuarios/configuracion-eleccion.php?opcion=cuenta`)
             .then(r => r.text())
             .then(html => seccionEspecifica.innerHTML = html)
             .catch(console.error);
