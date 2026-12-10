@@ -1,8 +1,7 @@
 <?php 
 $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 
-// Incluir el encabezado global de la aplicación
-// include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/header.php'; 
+// Idealmente, pasa la variable $css_extra = 'index.css'; antes de incluir header.php para cargarlo dentro del <head>
 include __DIR__ . '/public/public/componentes/header.php';
 ?>
 <link rel="stylesheet" href="<?= $base ?>/css/index.css">
@@ -10,13 +9,14 @@ include __DIR__ . '/public/public/componentes/header.php';
 <header class="header">
     <div class="circulo"></div>
     <div class="texto-decorativo">
-        <h3 class="color-blanco rockstart">TRANSICIÓN ENERGÉTICA, FUTURO SUSTENTABLE</h3>
+        <p class="color-blanco rockstart subtitulo-header">TRANSICIÓN ENERGÉTICA, FUTURO SUSTENTABLE</p>
         <div class="linea"></div>
-        <p class="grande ethnocentric color-blanco titulo-principal">NECOTRACKING</p>
+        <h1 class="grande ethnocentric color-blanco titulo-principal">NECOTRACKING</h1>
     </div>
     <div class="cont-img">
         <picture>
-            <img src="<?= $base ?>/css/recursos/img/panel-1.v3.png" alt="Módulo solar Necotracking">
+            <!-- <source srcset="/css/recursos/img/panel-2.png" media="(max-width: 480px)"> -->
+            <img src="css/recursos/img/panel-1.v3.png" alt="Descripción">
         </picture>
     </div>
 </header>
@@ -34,7 +34,7 @@ include __DIR__ . '/public/public/componentes/header.php';
     </div>
     <div class="contenedor-informacion">
         <div class="cont-img">
-            <img src="<?= $base ?>/css/recursos/img/panel-2.png" alt="Panel solar en monitoreo">
+            <img src="css/recursos/img/panel-2.png">
         </div>
         <div class="informacion-especifica">
             <p class="color-primario nulshock">NecoTracking es un sistema inteligente que permite monitorear en tiempo
@@ -46,7 +46,7 @@ include __DIR__ . '/public/public/componentes/header.php';
                 innecesarios.
                 Nuestro objetivo es acercar soluciones accesibles que acompañen la transición hacia un consumo
                 energético más responsable y sustentable.</p>
-            <a href="<?= $base ?>/public/public/tienda.php" class="btn primario">
+            <a href="public/public/tienda.php" class="btn primario">
                 <iconify-icon icon="famicons:bag" class="color-blanco icon-h6"></iconify-icon>
                 <span class="negrita-swiss color-blanco">Comprar</span>
             </a>
@@ -60,10 +60,10 @@ include __DIR__ . '/public/public/componentes/header.php';
         <span class="texto grande color-secundario ethnocentric">Resultados reales</span>
     </div>
     <div class="contenedor-informacion">
-
         <div class="cont-img">
-            <img src="<?= $base ?>/css/recursos/img/panel-3.png" alt="Sensores de monitoreo de paneles">
+            <img src="css/recursos/img/panel-3.png">
         </div>
+
 
         <div class="informacion">
             <div class="contenedor-izquierda">
@@ -74,20 +74,26 @@ include __DIR__ . '/public/public/componentes/header.php';
                     Cuando ocurre una anomalía como una caída de energía, sobrecalentamiento o desconexión el sistema
                     genera una alerta inmediata por correo electrónico.
                     Esto permite actuar rápido y evitar daños mayores en la instalación solar.</p>
-                <a href="<?= $base ?>/public/public/funcionamiento.php" class="btn secundario">
+                <a href="public/public/funcionamiento.php" class="btn secundario">
                     <span class="negrita-swiss color-blanco">Ver funcionamiento</span>
                 </a>
             </div>
             <div class="contenedor-derecha">
                 <div class="contenedor-superior">
                     <iconify-icon icon="simple-line-icons:energy" class="icon color-blanco icon-h5"></iconify-icon>
+
                     <iconify-icon icon="ph:sun" class="icon color-blanco icon-h5"></iconify-icon>
+
                     <iconify-icon icon="hugeicons:solar-power" class="icon color-blanco icon-h5"></iconify-icon>
+
                 </div>
                 <p class="contenedor-inferior color-blanco pequenio light-swiss">
                     En Necochea se desaprovecha gran parte del potencial solar. Nuestra tecnología ayuda a aprovecharlo
                     mejor, optimizando el rendimiento y evitando pérdidas en cada instalación.
                 </p>
+
+
+
             </div>
         </div>
     </div>
@@ -101,7 +107,7 @@ include __DIR__ . '/public/public/componentes/header.php';
         </div>
         <div class="burbuja dos">
             <h4 class="negrita-swiss">49.557</h4>
-            <p class="pequenio">Modulos en Necochea por familia</p>
+            <p class="pequenio">Módulos en Necochea por familia</p>
         </div>
         <div class="burbuja tres">
             <h4 class="negrita-swiss">27.875kWh</h4>
@@ -119,9 +125,8 @@ include __DIR__ . '/public/public/componentes/header.php';
                 con su propia energía, promoviendo un futuro más sustentable y moderno para la ciudad.</p>
         </div>
         <div class="cont-img">
-            <img class="borde-redondeado" src="<?= $base ?>/css/recursos/img/vista-aerea-de-necochea.webp" alt="Vista aérea de Necochea">
+            <img class="borde-redondeado" src="css/recursos/img/vista-aerea-de-necochea.webp">
         </div>
     </div>
 </section>
-
-<?php include __DIR__ . '/public/public/componentes/footer.php'; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
