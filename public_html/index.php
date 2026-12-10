@@ -129,4 +129,4 @@ include __DIR__ . '/public/public/componentes/header.php';
         </div>
     </div>
 </section>
-<?php include $_SERVER['DOCUMENT_ROOT'] . '/public/public/componentes/footer.php'; ?>
+<?php include __DIR__ . '/public/public/componentes/footer.php'; ?>
