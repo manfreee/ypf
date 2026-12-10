@@ -9,21 +9,28 @@
 
 .modulo-comprar { /* Inicia los estilos del selector '.modulo-comprar'. */
     display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-    gap: 1.5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
+    gap: 2.5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
     grid-template-columns: 1fr .9fr; /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
+    align-items: center;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
 } /* Cierra el bloque de reglas CSS actual. */
 
 .imagenes-modulo { /* Inicia los estilos del selector '.imagenes-modulo'. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
     flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
     gap: 1.6rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
+    align-items: center;
+    justify-content: center;
 } /* Cierra el bloque de reglas CSS actual. */
 
 .imagenes-modulo .imagen { /* Inicia los estilos del selector '.imagenes-modulo .imagen'. */
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
     /* aspect-ratio: 1 / .9;
     border-radius: 280px; */ /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
 } /* Cierra el bloque de reglas CSS actual. */
 
 .imagenes-modulo picture.imagen img { /* Inicia los estilos del selector '.imagenes-modulo picture.imagen img'. */
@@ -31,6 +38,9 @@
     aspect-ratio: 1 / .9; /* Define la propiedad CSS 'aspect-ratio' con el valor indicado. */
     display: block; /* Define la propiedad CSS 'display' con el valor indicado. */
     object-fit: cover; /* Define la propiedad CSS 'object-fit' con el valor indicado. */
+    max-width: 460px; /* mantiene un tamaño proporcionado junto al bloque de compra */
+    max-height: 440px;
+    height: auto;
 } /* Cierra el bloque de reglas CSS actual. */
 
 .imagenes-modulo .contenedor-imagenes { /* Inicia los estilos del selector '.imagenes-modulo .contenedor-imagenes'. */

@@ -20,8 +20,8 @@ if (empty($_SESSION['carrito'])) {
 }
 
 // Carga del componente de encabezado y la conexión a la base de datos
-include __DIR__ . '/../componentes/header.php';
-include_once(__DIR__ . '/../../../conexion.php');
+include __DIR__ . '/../../public/public/componentes/header.php';
+include_once(__DIR__ . '/../../conexion.php');
 
 // Lectura de los datos del usuario y del carrito desde la sesión
 $carrito = $_SESSION['carrito'];
@@ -158,4 +158,4 @@ try {
 </main>
 
 <!-- Carga del pie de página global -->
-<?php include __DIR__ . '/../componentes/footer.php'; ?>
+<?php include __DIR__ . '/../../public/public/componentes/footer.php'; ?>

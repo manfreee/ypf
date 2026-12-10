@@ -2,6 +2,11 @@
  * Proposito: distribucion de productos, resumen y acciones del carrito.
  * Archivo que edita: public/usuarios/carrito.php.
  */
+
+* {
+    box-sizing: border-box;
+}
+
 main { /* Inicia los estilos del selector 'main'. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
     flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
@@ -30,6 +35,23 @@ main { /* Inicia los estilos del selector 'main'. */
     padding-right: 8px; /* Define la propiedad CSS 'padding-right' con el valor indicado. */
     scroll-behavior: smooth /* Define la propiedad CSS 'scroll-behavior' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
+
+.contenedor-prefactura {
+    width: 40%;
+    max-height: calc(100vh - 105px);
+    overflow-y: auto;
+    border: .5px solid var(--negro-700);
+    border-radius: .7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 16px;
+}
+
+.contenedor-prefactura form {
+    margin-top: auto;
+    width: 100%;
+}
 
 .contenedor-productos .producto-especifico { /* Inicia los estilos del selector '.contenedor-productos .producto-especifico'. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
