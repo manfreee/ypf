@@ -199,9 +199,6 @@ $resultados = $stmt->get_result();
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="bi bi-table"></i> Registros Históricos</h5>
-                <a href="exportar_historico.php" class="btn btn-success btn-sm">
-                    <i class="bi bi-download"></i> Exportar a Excel
-                </a>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
