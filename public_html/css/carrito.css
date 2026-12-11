@@ -317,3 +317,23 @@ main { /* Inicia los estilos del selector 'main'. */
     transform: translate(-50%, -50%); /* Define la propiedad CSS 'transform' con el valor indicado. */
     padding: 1rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
+
+.elegir-cantidad .btn-cantidad {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.elegir-cantidad .btn-cantidad:not(.cantidad-input):hover {
+    background-color: #0f47a5;
+    color: var(--blanco-50, #ffffff);
+    border-color: #0f47a5;
+}
+
+.contenedor-informacion .fila.inferior .contenedor-izquierda .btn:hover {
+    background-color: var(--error, #dc2626);
+    color: var(--blanco-50, #ffffff);
+}
+
+.contenedor-informacion .fila.inferior .contenedor-izquierda .btn:hover p,
+.contenedor-informacion .fila.inferior .contenedor-izquierda .btn:hover iconify-icon {
+    color: var(--blanco-50, #ffffff);
+}
