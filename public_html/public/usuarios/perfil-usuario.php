@@ -57,6 +57,7 @@ include __DIR__ . '/../public/componentes/header.php';
 </main>
 
 <!-- Scripts de JavaScript encargados de gestionar los eventos de interacción, modales y llamadas AJAX -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="<?= $base ?>/js/configuracion.js"></script>
 <script src="<?= $base ?>/js/mostrar-flotante.js"></script>
 <script src="<?= $base ?>/js/modificar.js"></script>

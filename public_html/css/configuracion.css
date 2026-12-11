@@ -3,429 +3,775 @@
  * Archivos que edita: public/usuarios/configuracion.php y
  * public/usuarios/perfil-usuario.php.
  */
-main{ /* Inicia los estilos del selector 'main'. */
-    background: var(--blanco-50) !important; /* Define la propiedad CSS 'background' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.btn-eliminar /* Continua la definicion de estilos CSS. */
-{ /* Abre el bloque de reglas CSS actual. */
-    width: auto; /* Define la propiedad CSS 'width' con el valor indicado. */
-    margin-left: auto; /* Define la propiedad CSS 'margin-left' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-/* seccion configuracion eleccion */
-.configuracion { /* Inicia los estilos del selector '.configuracion'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-
-    padding: 1rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.configuracion .seccion-configuracion-eleccion, /* Continua la definicion de estilos CSS. */
-.configuracion .seccion-configuracion-especifica { /* Inicia los estilos del selector '.configuracion .seccion-configuracion-especifica'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: clamp(40rem, 20vw, 60rem); /* Define la propiedad CSS 'height' con el valor indicado. */
-    background-color: var(--blanco-50); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.configuracion .seccion-configuracion-eleccion.usuario { /* Inicia los estilos del selector '.configuracion .seccion-configuracion-eleccion.usuario'. */
-    width: 40%; /* Define la propiedad CSS 'width' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.configuracion .seccion-configuracion-eleccion { /* Inicia los estilos del selector '.configuracion .seccion-configuracion-eleccion'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    padding: 1.25rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    gap: .8rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion'. */
-    padding: .6rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-radius: 10px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-    cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-
-    transition: .2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion:hover { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion:hover'. */
-    background-color: var(--blanco-200); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion a { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion a'. */
-    transition: .2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion:hover a { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion:hover a'. */
-    font-weight: 400; /* Define la propiedad CSS 'font-weight' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado'. */
-    background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a'. */
-    color: var(--blanco-50); /* Define la propiedad CSS 'color' con el valor indicado. */
-    font-weight: 400; /* Define la propiedad CSS 'font-weight' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-/* seccion configuracion especifica */
-.configuracion .seccion-configuracion-especifica { /* Inicia los estilos del selector '.configuracion .seccion-configuracion-especifica'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    padding: 1.25rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-especifica .btn-editar-configuracion { /* Inicia los estilos del selector '.seccion-configuracion-especifica .btn-editar-configuracion'. */
-    margin-left: auto; /* Define la propiedad CSS 'margin-left' con el valor indicado. */
-    padding: .4rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-radius: 5px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-    cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-
-
-    background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-especifica .inputs-configuracion { /* Inicia los estilos del selector '.seccion-configuracion-especifica .inputs-configuracion'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .6rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-
-
-
-/*===================================
-            FORMULARIO /* Continua la definicion de estilos CSS. 
-====================================*/ /* Continua la definicion de estilos CSS. */
-
-.form-cuerpo { /* Inicia los estilos del selector '.form-cuerpo'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .8rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-
-.form-input { /* Inicia los estilos del selector '.form-input'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: 48px; /* Define la propiedad CSS 'height' con el valor indicado. */
-    padding: 0 20px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    font-size: clamp(0.75rem, 1.5vw, 0.875rem); /* Define la propiedad CSS 'font-size' con el valor indicado. */
-    border-radius: 12px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-    border: 1px solid var(--blanco-100); /* Define la propiedad CSS 'border' con el valor indicado. */
-    background: var(--blanco-100); /* Define la propiedad CSS 'background' con el valor indicado. */
-    transition: all 0.2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
-
-} /* Cierra el bloque de reglas CSS actual. */
-
-.form-input option { /* Inicia los estilos del selector '.form-input option'. */
-
-    all: unset; /* Define la propiedad CSS 'all' con el valor indicado. */
-    padding: 0 20px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-radius: 12px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-
-/* Hover & Focus States */
-.form-input:hover { /* Inicia los estilos del selector '.form-input:hover'. */
-    border-color: var(--azul); /* Define la propiedad CSS 'border-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.form-input:focus { /* Inicia los estilos del selector '.form-input:focus'. */
-    outline: none; /* Define la propiedad CSS 'outline' con el valor indicado. */
-    border-color: var(--azul); /* Define la propiedad CSS 'border-color' con el valor indicado. */
-    background: var(--blanco-50); /* Define la propiedad CSS 'background' con el valor indicado. */
-    box-shadow: 0 4px 10px rgba(185, 185, 185, 0.5); /* Define la propiedad CSS 'box-shadow' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-
-/* Validation States */
-.form-input:not(:placeholder-shown):valid { /* Inicia los estilos del selector '.form-input:not(:placeholder-shown):valid'. */
-    border-color: var(--exito); /* Define la propiedad CSS 'border-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.form-input:not(:placeholder-shown):valid~.input-icon { /* Inicia los estilos del selector '.form-input:not(:placeholder-shown):valid~.input-icon'. */
-    color: var(--exito); /* Define la propiedad CSS 'color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-/* Animation */
-@keyframes shake { /* Inicia los estilos del selector '@keyframes shake'. */
-
-    0%, /* Continua la definicion de estilos CSS. */
-    100% { /* Inicia los estilos del selector '100%'. */
-        transform: translateX(0); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    25% { /* Inicia los estilos del selector '25%'. */
-        transform: translateX(-4px); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    75% { /* Inicia los estilos del selector '75%'. */
-        transform: translateX(4px); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.form-input:not(:placeholder-shown):invalid { /* Inicia los estilos del selector '.form-input:not(:placeholder-shown):invalid'. */
-    border-color: var(--error); /* Define la propiedad CSS 'border-color' con el valor indicado. */
-    animation: shake 0.2s ease-in-out; /* Define la propiedad CSS 'animation' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-
-
-
-
-
-.seccion-configuracion-modificar { /* Inicia los estilos del selector '.seccion-configuracion-modificar'. */
-    position: absolute; /* Define la propiedad CSS 'position' con el valor indicado. */
-    top: 50%; /* Define la propiedad CSS 'top' con el valor indicado. */
-    left: 50%; /* Define la propiedad CSS 'left' con el valor indicado. */
-    transform: translate(-50%, -50%); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    max-width: 800px; /* Define la propiedad CSS 'max-width' con el valor indicado. */
-    max-height: 90%; /* Define la propiedad CSS 'max-height' con el valor indicado. */
-    height: 80%; /* Define la propiedad CSS 'height' con el valor indicado. */
-    background-color: var(--blanco-50); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    z-index: 10000; /* Define la propiedad CSS 'z-index' con el valor indicado. */
-    padding: 1rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    z-index: 100; /* Define la propiedad CSS 'z-index' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-modificar .form-cuerpo-modificar { /* Inicia los estilos del selector '.seccion-configuracion-modificar .form-cuerpo-modificar'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: 95%; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    justify-content: space-between; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-inputs { /* Inicia los estilos del selector '.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-inputs'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .8rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-botones { /* Inicia los estilos del selector '.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-botones'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .8rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-botones .btn { /* Inicia los estilos del selector '.seccion-configuracion-modificar .form-cuerpo-modificar .contenedor-botones .btn'. */
-    padding: clamp(0.2rem, .8vw, 0.8rem) clamp(.8rem, 2vw, 1rem); /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-radius: .8rem; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-@media (max-width: 1000px) { /* Inicia los estilos del selector '@media (max-width: 1000px)'. */
-    .configuracion { /* Inicia los estilos del selector '.configuracion'. */
-        /* background-color: orange; */
-        flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    .configuracion .seccion-configuracion-eleccion { /* Inicia los estilos del selector '.configuracion .seccion-configuracion-eleccion'. */
-        min-width: 100%; /* Define la propiedad CSS 'min-width' con el valor indicado. */
-        height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-        flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-        padding: 0; /* Define la propiedad CSS 'padding' con el valor indicado. */
-        border-bottom: 1px solid var(--azul); /* Define la propiedad CSS 'border-bottom' con el valor indicado. */
-        box-shadow: none; /* Define la propiedad CSS 'box-shadow' con el valor indicado. */
-        border-radius: 0; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-
-    } /* Cierra el bloque de reglas CSS actual. */
-
-
-    .eleccion-configuracion { /* Inicia los estilos del selector '.eleccion-configuracion'. */
-        width: auto; /* Define la propiedad CSS 'width' con el valor indicado. */
-        position: relative; /* Define la propiedad CSS 'position' con el valor indicado. */
-        display: inline-block; /* Define la propiedad CSS 'display' con el valor indicado. */
-        cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-        padding-bottom: 5px; /* Define la propiedad CSS 'padding-bottom' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    .eleccion-configuracion { /* Inicia los estilos del selector '.eleccion-configuracion'. */
-        position: relative; /* Define la propiedad CSS 'position' con el valor indicado. */
-        display: inline-block; /* Define la propiedad CSS 'display' con el valor indicado. */
-        cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-        padding-bottom: 5px; /* Define la propiedad CSS 'padding-bottom' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    /* Línea inferior (inicialmente oculta) */
-    .eleccion-configuracion::after { /* Inicia los estilos del selector '.eleccion-configuracion::after'. */
-        content: ""; /* Define la propiedad CSS 'content' con el valor indicado. */
-        position: absolute; /* Define la propiedad CSS 'position' con el valor indicado. */
-        bottom: 0; /* Define la propiedad CSS 'bottom' con el valor indicado. */
-        left: 0; /* Define la propiedad CSS 'left' con el valor indicado. */
-        height: 2px; /* Define la propiedad CSS 'height' con el valor indicado. */
-        width: 0%; /* Define la propiedad CSS 'width' con el valor indicado. */
-        background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-        transition: width .2s ease-in-out, height .2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
-        transform-origin: left center; /* Define la propiedad CSS 'transform-origin' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    /* Animación al pasar el mouse: se “extiende” hacia la derecha */
-    .eleccion-configuracion:hover::after { /* Inicia los estilos del selector '.eleccion-configuracion:hover::after'. */
-        width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    /* Estado seleccionado: línea fija y más gruesa */
-    .eleccion-configuracion.seleccionado::after { /* Inicia los estilos del selector '.eleccion-configuracion.seleccionado::after'. */
-        width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-        height: 3px; /* Define la propiedad CSS 'height' con el valor indicado. */
-        background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-
-    .seccion-configuracion-eleccion .eleccion-configuracion:hover, /* Continua la definicion de estilos CSS. */
-    .seccion-configuracion-eleccion .eleccion-configuracion.seleccionado { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado'. */
-        background-color: transparent; /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-
-    .seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a { /* Inicia los estilos del selector '.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a'. */
-        color: var(--negro-700); /* Define la propiedad CSS 'color' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-@media (max-width: 800px) { /* Inicia los estilos del selector '@media (max-width: 800px)'. */
-    .configuracion.panel-modulo .seccion-configuracion-eleccion { /* Inicia los estilos del selector '.configuracion.panel-modulo .seccion-configuracion-eleccion'. */
-        overflow-x: auto; /* permite hacer scroll horizontal */ /* Define la propiedad CSS 'overflow-x' con el valor indicado. */
-        white-space: nowrap; /* mantiene los elementos en línea */ /* Define la propiedad CSS 'white-space' con el valor indicado. */
-        scroll-behavior: smooth; /* scroll suave */ /* Define la propiedad CSS 'scroll-behavior' con el valor indicado. */
-        -webkit-overflow-scrolling: touch; /* scroll fluido en móviles */ /* Define la propiedad CSS '-webkit-overflow-scrolling' con el valor indicado. */
-        gap: 1.5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    /* Ocultar barra de scroll (en todos los navegadores) */
-     .configuracion.panel-modulo .seccion-configuracion-eleccion::-webkit-scrollbar { /* Inicia los estilos del selector '.configuracion.panel-modulo .seccion-configuracion-eleccion::-webkit-scrollbar'. */
-        display: none; /* Define la propiedad CSS 'display' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-    .configuracion.panel-modulo .seccion-configuracion-eleccion { /* Inicia los estilos del selector '.configuracion.panel-modulo .seccion-configuracion-eleccion'. */
-        -ms-overflow-style: none;  /* IE y Edge */ /* Define la propiedad CSS '-ms-overflow-style' con el valor indicado. */
-        scrollbar-width: none;     /* Firefox */ /* Define la propiedad CSS 'scrollbar-width' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-/*===================================
-        CONFIGURACION-USUARIO /* Continua la definicion de estilos CSS. 
-====================================*/ /* Continua la definicion de estilos CSS. */
-
-.contenedor-modulos { /* Inicia los estilos del selector '.contenedor-modulos'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-    grid-template-columns: 1fr; /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
-    gap: 1.2rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.contenedor-modulos .modulo { /* Inicia los estilos del selector '.contenedor-modulos .modulo'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    padding: 1rem 0; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-top: .5px solid var(--negro-700); /* Define la propiedad CSS 'border-top' con el valor indicado. */
-    border-bottom: .5px solid var(--negro-700); /* Define la propiedad CSS 'border-bottom' con el valor indicado. */
-    cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-
-} /* Cierra el bloque de reglas CSS actual. */
-
-.contenedor-modulos .modulo .cont-superior { /* Inicia los estilos del selector '.contenedor-modulos .modulo .cont-superior'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    justify-content: space-between; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-    gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    user-select: none; /* Define la propiedad CSS 'user-select' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.contenedor-modulos .modulo .cont-datos-sensores { /* Inicia los estilos del selector '.contenedor-modulos .modulo .cont-datos-sensores'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 2rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.modulo .cont-datos-sensores>* { /* Inicia los estilos del selector '.modulo .cont-datos-sensores>*'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: row; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    padding: 2px 5px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    user-select: none; /* Define la propiedad CSS 'user-select' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-/* .btn-estado .btn-switch {
-    display: none; /* Define la propiedad CSS 'display' con el valor indicado. */
-/* Cierra el bloque de reglas CSS actual. */
-
-.lbl-switch { /* Inicia los estilos del selector '.lbl-switch'. */
-    display: inline-block; /* Define la propiedad CSS 'display' con el valor indicado. */
-    width: clamp(3rem, 1vw, 5rem); /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: clamp(1.2rem, 2vw, 2rem); /* Define la propiedad CSS 'height' con el valor indicado. */
-    background-color: var(--error); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    position: relative; /* Define la propiedad CSS 'position' con el valor indicado. */
-    border-radius: 1rem; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-    cursor: pointer; /* Define la propiedad CSS 'cursor' con el valor indicado. */
-    transition: background-color 0.2s; /* Define la propiedad CSS 'transition' con el valor indicado. */
-    overflow: hidden; /* Define la propiedad CSS 'overflow' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.btn-estado .lbl-switch .icon { /* Inicia los estilos del selector '.btn-estado .lbl-switch .icon'. */
-    position: absolute; /* Define la propiedad CSS 'position' con el valor indicado. */
-    left: 0.1rem; /* Define la propiedad CSS 'left' con el valor indicado. */
-    top: 50%; /* Define la propiedad CSS 'top' con el valor indicado. */
-    transform: translateY(-50%); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    transition: left 0.2s ease; /* Define la propiedad CSS 'transition' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.btn-switch:checked+.lbl-switch { /* Inicia los estilos del selector '.btn-switch:checked+.lbl-switch'. */
-    background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.btn-switch:checked+.lbl-switch .icon { /* Inicia los estilos del selector '.btn-switch:checked+.lbl-switch .icon'. */
-    left: calc(100% - 1.5rem); /* Define la propiedad CSS 'left' con el valor indicado. */
-
-} /* Cierra el bloque de reglas CSS actual. */
-
-*/
-
-/*===================================
-    FORMULARIO VALIDAR-CODIGO /* Continua la definicion de estilos CSS. 
-====================================*/ /* Continua la definicion de estilos CSS. */
-
-.flotante { /* Inicia los estilos del selector '.flotante'. */
-    min-width: 600px; /* Define la propiedad CSS 'min-width' con el valor indicado. */
-    position: fixed; /* Define la propiedad CSS 'position' con el valor indicado. */
-    top: 50%; /* Define la propiedad CSS 'top' con el valor indicado. */
-    left: 50%; /* Define la propiedad CSS 'left' con el valor indicado. */
-    transform: translate(-50%, -50%); /* Define la propiedad CSS 'transform' con el valor indicado. */
-    z-index: 50; /* Define la propiedad CSS 'z-index' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    background-color: var(--blanco-50); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    padding: 2rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.flotante .form-agregar-modulo { /* Inicia los estilos del selector '.flotante .form-agregar-modulo'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: .2rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.flotante .form-agregar-modulo .btn-enviar { /* Inicia los estilos del selector '.flotante .form-agregar-modulo .btn-enviar'. */
-    width: auto; /* Define la propiedad CSS 'width' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+
+main {
+    background: var(--blanco-50) !important;
+}
+
+.btn-eliminar {
+    width: auto;
+    margin-left: auto;
+}
+
+/* =========================================================================
+   LAYOUT PRINCIPAL DE CONFIGURACIÓN
+   ========================================================================= */
+
+.configuracion {
+    width: 100%;
+    height: auto !important;
+    min-height: 40rem;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 2.5rem;
+    overflow: visible !important;
+}
+
+.configuracion .seccion-configuracion-eleccion {
+    width: 100%;
+    height: clamp(40rem, 20vw, 60rem);
+    background-color: var(--blanco-50);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    gap: 0.8rem;
+}
+
+.configuracion .seccion-configuracion-eleccion.usuario {
+    width: 40%;
+}
+
+.configuracion .seccion-configuracion-especifica {
+    width: 100%;
+    height: auto !important;
+    min-height: 40rem;
+    background-color: var(--blanco-50);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    overflow: visible !important;
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion {
+    padding: 0.6rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion:hover {
+    background-color: var(--blanco-200);
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion a {
+    transition: 0.2s ease;
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion:hover a {
+    font-weight: 400;
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado {
+    background-color: var(--azul);
+}
+
+.seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a {
+    color: var(--blanco-50);
+    font-weight: 400;
+}
+
+.seccion-configuracion-especifica .btn-editar-configuracion {
+    margin-left: auto;
+    padding: 0.4rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: var(--azul);
+}
+
+.seccion-configuracion-especifica .inputs-configuracion {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* =========================================================================
+   FORMULARIOS E INPUTS GENERALES
+   ========================================================================= */
+
+.form-cuerpo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.form-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 20px;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+    border-radius: 12px;
+    border: 1px solid var(--blanco-100);
+    background: var(--blanco-100);
+    transition: all 0.2s ease;
+}
+
+.form-input option {
+    all: unset;
+    padding: 0 20px;
+    border-radius: 12px;
+}
+
+.form-input:hover {
+    border-color: var(--azul);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--azul);
+    background: var(--blanco-50);
+    box-shadow: 0 4px 10px rgba(185, 185, 185, 0.5);
+}
+
+.form-input:not(:placeholder-shown):valid {
+    border-color: var(--exito);
+}
+
+.form-input:not(:placeholder-shown):valid ~ .input-icon {
+    color: var(--exito);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+.form-input:not(:placeholder-shown):invalid {
+    border-color: var(--error);
+    animation: shake 0.2s ease-in-out;
+}
+
+/* =========================================================================
+   MODAL "MODIFICAR CUENTA" (cuenta.php)
+   ========================================================================= */
+
+#modalEditar {
+    padding: 1rem !important;
+}
+
+#modalEditar .modal-contenido {
+    padding: 1.8rem 2rem !important;
+    border-radius: 16px !important;
+    max-width: 520px !important;
+    width: 92% !important;
+}
+
+#modalEditar .modal-contenido h6 {
+    margin-bottom: 1.25rem !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+#form-editar-cuenta .input-grupo {
+    margin-bottom: 1rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem !important;
+}
+
+#form-editar-cuenta .input-grupo p.pequenio {
+    margin-bottom: 0.2rem !important;
+    padding-left: 4px;
+    font-weight: 600;
+    display: block;
+}
+
+#form-editar-cuenta .contenedor-botones {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-top: 1.5rem !important;
+    padding-top: 1rem !important;
+    border-top: 1px solid #e5e7eb;
+}
+
+#btn-guardar-cuenta,
+.btn-cancelar-modificacion {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.35rem !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    line-height: 1.2 !important;
+}
+
+#btn-guardar-cuenta {
+    background-color: var(--azul, #004aad) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--azul, #004aad) !important;
+    box-shadow: 0 3px 8px rgba(0, 74, 173, 0.25) !important;
+}
+
+#btn-guardar-cuenta:hover:not(:disabled) {
+    background-color: #003785 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(0, 74, 173, 0.35) !important;
+}
+
+#btn-guardar-cuenta:disabled {
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+
+.btn-cancelar-modificacion {
+    background-color: #f3f4f6 !important;
+    color: #374151 !important;
+    border: 1px solid #d1d5db !important;
+}
+
+.btn-cancelar-modificacion:hover {
+    background-color: #e5e7eb !important;
+    color: #111827 !important;
+    border-color: #9ca3af !important;
+}
+
+/* =========================================================================
+   MIS MÓDULOS REGISTRADOS Y TARJETAS
+   ========================================================================= */
+
+.modulos-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modulos-header-bar .btn-editar-configuracion {
+    margin-left: 0;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    border: none;
+    gap: 0.4rem;
+    font-weight: 600;
+}
+
+.alerta-modulo {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.alerta-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.alerta-ok {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.contenedor-modulos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1rem;
+}
+
+.modulo-card {
+    background: #f9fafb;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modulo-card:hover {
+    border-color: var(--azul);
+    box-shadow: 0 4px 12px rgba(0, 74, 173, 0.08);
+}
+
+.modulo-card-activa {
+    background: #eff6ff;
+    border-color: var(--azul);
+    box-shadow: 0 4px 14px rgba(0, 74, 173, 0.14);
+}
+
+.modulo-card .cont-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.badge-serie {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: #4b5563;
+    background: #e5e7eb;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+.badge-estado {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.badge-estado.activo {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge-estado.inactivo {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.modulo-card .cont-datos-sensores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    background: #ffffff;
+    padding: 0.65rem;
+    border-radius: 8px;
+    border: 1px solid #f3f4f6;
+}
+
+.modulo-card .cont-datos-sensores .item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.modulo-card-acciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.btn-ver-reportes {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--azul);
+    background: #ffffff;
+    color: var(--azul);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ver-reportes:hover,
+.btn-ver-reportes.activo {
+    background: var(--azul);
+    color: #ffffff;
+}
+
+.btn-desvincular-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    transition: 0.2s ease;
+}
+
+.btn-desvincular-mini:hover {
+    background: #fee2e2;
+}
+
+/* =========================================================================
+   PANEL DE REPORTES CON PESTAÑAS TIPO EXCEL
+   ========================================================================= */
+
+.panel-reportes-excel {
+    margin-top: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.panel-reportes-excel.oculto {
+    display: none !important;
+}
+
+.excel-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.excel-controles {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.form-input-mini {
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.85rem;
+    color: #1e293b;
+}
+
+.btn-excel-exportar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #16a34a;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-excel-exportar:hover {
+    background: #15803d;
+}
+
+.btn-cerrar-reportes {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cerrar-reportes:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+.excel-tabs {
+    display: flex;
+    background: #e2e8f0;
+    padding: 6px 10px 0 10px;
+    gap: 4px;
+    border-bottom: 2px solid var(--azul);
+    overflow-x: auto;
+}
+
+.excel-tab {
+    padding: 0.55rem 1.1rem;
+    border: 1px solid #cbd5e1;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.excel-tab:hover {
+    background: #ffffff;
+    color: var(--azul);
+}
+
+.excel-tab.activo {
+    background: #ffffff;
+    color: var(--azul);
+    border-color: var(--azul);
+    border-bottom: 2px solid #ffffff;
+    margin-bottom: -2px;
+}
+
+.excel-hoja-contenido {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.excel-grafico-box {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.excel-tabla-wrapper {
+    width: 100%;
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.tabla-excel {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.tabla-excel thead th {
+    position: sticky;
+    top: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-weight: 700;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 2px solid #cbd5e1;
+    border-right: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.tabla-excel tbody td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.tabla-excel tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.tabla-excel tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+/* =========================================================================
+   MODAL FLOTANTE PARA REGISTRAR MÓDULO
+   ========================================================================= */
+
+.modal-overlay-modulo {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+}
+
+.modal-overlay-modulo.oculto {
+    display: none !important;
+}
+
+.modal-overlay-modulo .flotante {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-encabezado-modulo {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.btn-cerrar-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.modal-overlay-modulo .form-agregar-modulo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.modal-overlay-modulo .form-agregar-modulo .btn-enviar {
+    width: auto;
+}
+
+/* =========================================================================
+   RESPONSIVE (TABLET Y MÓVIL)
+   ========================================================================= */
+
+@media (max-width: 1000px) {
+    .configuracion {
+        flex-direction: column;
+    }
+
+    .configuracion .seccion-configuracion-eleccion,
+    .configuracion .seccion-configuracion-eleccion.usuario {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: 0;
+        border-bottom: 1px solid var(--azul);
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .eleccion-configuracion {
+        width: auto;
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        padding-bottom: 5px;
+    }
+
+    .eleccion-configuracion::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background-color: var(--azul);
+        transition: width 0.2s ease-in-out, height 0.2s ease;
+        transform-origin: left center;
+    }
+
+    .eleccion-configuracion:hover::after {
+        width: 100%;
+    }
+
+    .eleccion-configuracion.seleccionado::after {
+        width: 100%;
+        height: 3px;
+        background-color: var(--azul);
+    }
+
+    .seccion-configuracion-eleccion .eleccion-configuracion:hover,
+    .seccion-configuracion-eleccion .eleccion-configuracion.seleccionado {
+        background-color: transparent;
+    }
+
+    .seccion-configuracion-eleccion .eleccion-configuracion.seleccionado a {
+        color: var(--negro-700);
+    }
+}
+
+@media (max-width: 800px) {
+    .configuracion.panel-modulo .seccion-configuracion-eleccion {
+        overflow-x: auto;
+        white-space: nowrap;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        gap: 1.5rem;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .configuracion.panel-modulo .seccion-configuracion-eleccion::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    #form-editar-cuenta .contenedor-botones {
+        flex-direction: column-reverse !important;
+    }
+
+    #btn-guardar-cuenta,
+    .btn-cancelar-modificacion {
+        width: 100%;
+    }
+}
+
+/* =========================================================================
+   CORRECCIÓN PARA QUE EL CONTENEDOR EMPUJE AL FOOTER HACIA ABAJO
+   ========================================================================= */
+
+html,
+body {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-y: auto !important;
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+main {
+    flex: 1 0 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: unset !important;
+    padding-bottom: 3rem !important;
+    position: relative !important;
+    z-index: 1;
+}
+
+footer {
+    flex-shrink: 0 !important;
+    position: relative !important;
+    margin-top: 2rem !important;
+    z-index: 2;
+}

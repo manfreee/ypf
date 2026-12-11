@@ -137,11 +137,13 @@ document.addEventListener('submit', (e) => {
                 mostrarMensaje(errorMsg, 'error');
             }
         })
-        .catch(err => {
-            console.error('Error al guardar la cuenta:', err);
+        .catch(error => {
+            console.error('Error al guardar la cuenta:', error);
             btnGuardar.disabled = false;
             btnGuardar.textContent = textoOriginal;
             mostrarMensaje('Error de conexión. Intente nuevamente.', 'error');
         });
 });
+
+
 
