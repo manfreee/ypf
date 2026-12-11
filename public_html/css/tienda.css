@@ -137,13 +137,27 @@
     user-select: none; /* Define la propiedad CSS 'user-select' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
 
-.elegir-cantidad .btn-cantidad.sumar, /* Continua la definicion de estilos CSS. */
-.elegir-cantidad .btn-cantidad.restar /* Continua la definicion de estilos CSS. */
-{ /* Abre el bloque de reglas CSS actual. */
-    background-color: var(--azul); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    color: var(--blanco-50); /* Define la propiedad CSS 'color' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+.elegir-cantidad .btn-cantidad {
+    width: 2.5rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: .5px solid var(--negro-700);
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    border-radius: .3rem;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
 
+.elegir-cantidad .btn-cantidad:not(input):hover {
+    background-color: #0f47a5;
+    color: var(--blanco-50, #ffffff);
+    border-color: #0f47a5;
+}
 
 .informacion-modulo .btn-comprar { /* Inicia los estilos del selector '.informacion-modulo .btn-comprar'. */
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
