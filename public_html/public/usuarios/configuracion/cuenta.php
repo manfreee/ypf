@@ -84,7 +84,7 @@ if (!$usuario) {
         <h6 class="media-negrita color-primario">Modificar cuenta</h6>
 
         <!-- Formulario POST para enviar las modificaciones al script 'guardar-cuenta.php' -->
-        <form id="form-editar-cuenta" class="form-cuerpo-modificar" method="POST" action="<?= $base ?>/public/public/usuarios/configuracion/guardar-cuenta.php">
+        <form id="form-editar-cuenta" action="<?= $base ?>/public/usuarios/configuracion/guardar-cuenta.php" method="POST">
 
             <!-- Genera los campos del formulario dinámicamente listos para ser editados -->
             <?php foreach ($usuario as $campo => $valor): ?>

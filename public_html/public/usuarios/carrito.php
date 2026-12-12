@@ -14,9 +14,9 @@ if (!isset($_SESSION['id_usuario']) && !isset($_SESSION['usuario'])) {
 }
 
 // Carga de dependencias necesarias: encabezado de la página, funciones auxiliares y conexión a BD
-include __DIR__ . '/../componentes/header.php';
-include __DIR__ . '/../funciones/agregar-producto.php';
-include_once(__DIR__ . '/../../../conexion.php');
+include __DIR__ . '/../public/componentes/header.php';
+include __DIR__ . '/../public/funciones/agregar-producto.php';
+include_once __DIR__ . '/../../conexion.php';
 
 // Obtiene los elementos del carrito guardados en la sesión (o asigna un arreglo vacío si no existen)
 $carrito = $_SESSION['carrito'] ?? [];

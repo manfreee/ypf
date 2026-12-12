@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
 header('Content-Type: application/json');
 
 // Incluye el archivo de conexión a la base de datos de manera única
-include_once(__DIR__ . '/../../../../conexion.php');
+include_once(__DIR__ . '/../../../conexion.php');
 
 // Verifica si existe la sesión activa del usuario; de lo contrario, retorna un error en JSON
 if (!isset($_SESSION['id_usuario'])) {

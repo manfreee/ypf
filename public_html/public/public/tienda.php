@@ -78,7 +78,7 @@ $stmt->close();
             </div>
             <p class="pequenio texto-modulo"> <?= nl2br(htmlspecialchars($producto['descripcion'])) ?></p>
         </div>
-        <form class="form-carrito" action="<?= $base ?>/public/public/usuarios/carrito.php" method="POST">
+        <form class="form-carrito" action="<?= $base ?>/public/usuarios/carrito.php" method="POST">
 
             <!-- Los valores permiten al carrito identificar y calcular el producto seleccionado. -->
             <input type="hidden" name="id_producto" value="<?= $producto['id_producto'] ?>">

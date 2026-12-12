@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btnAccion'])) {
             ];
             combinar_carrito($_SESSION['carrito']);
 
-            header("Location: " . $base . "/public/public/usuarios/carrito.php");
+            header("Location: " . $base . "/public/usuarios/carrito.php");
             exit;
         } else {
             $mensaje = "ID de producto no válido";
