@@ -19,9 +19,7 @@ if (!isset($_SESSION['id_usuario'])) {
 
 $id_usuario = (int)$_SESSION['id_usuario'];
 
-/* =========================================================================
-   1. ENDPOINT AJAX PARA DATOS DE REPORTES (DIARIO, SEMANAL, MENSUAL, ANUAL)
-   ========================================================================= */
+/* ENDPOINT AJAX PARA DATOS DE REPORTES (DIARIO, SEMANAL, MENSUAL, ANUAL) */
 if (isset($_GET['ajax_reporte'])) {
     ob_end_clean();
     header('Content-Type: application/json; charset=utf-8');
@@ -146,9 +144,7 @@ if (isset($_GET['ajax_reporte'])) {
     exit;
 }
 
-/* =========================================================================
-   2. CONSULTAR MÓDULOS COMPRADOS POR EL USUARIO EN LA BD (venta + detalle_venta)
-   ========================================================================= */
+/* CONSULTAR MÓDULOS COMPRADOS POR EL USUARIO EN LA BD (venta + detalle_venta) */
 $opciones_compradas = [];
 $sql_compras = "SELECT 
                     p.id_producto,
@@ -192,9 +188,7 @@ while ($comp = $res_comp->fetch_assoc()) {
 }
 $stmt_comp->close();
 
-/* =========================================================================
-   3. PROCESAMIENTO POST: AGREGAR / REGISTRAR MÓDULO AL ID DEL USUARIO
-   ========================================================================= */
+/* PROCESAMIENTO POST: AGREGAR / REGISTRAR MÓDULO AL ID DEL USUARIO */
 $mensaje = '';
 $tipo_mensaje = '';
 
@@ -263,9 +257,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
     }
 }
 
-/* =========================================================================
-   4. CONSULTA DE MÓDULOS REGISTRADOS DEL USUARIO (PARA MOSTRAR EN FILA)
-   ========================================================================= */
+/* CONSULTA DE MÓDULOS REGISTRADOS DEL USUARIO (PARA MOSTRAR EN FILA) */
 $sql = "SELECT id_modulo, numero_serie, nombre, estado FROM modulos WHERE id_usuario = ? ORDER BY id_modulo ASC";
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("i", $id_usuario);

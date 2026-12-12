@@ -28,6 +28,7 @@
 
 .header .texto-decorativo {
     position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -69,63 +70,8 @@
     transform: translateY(clamp(5%, 10vw, 10%));
 }
 
-/* HEADER RESPONSIVE */
-@media (max-width: 1040px) {
-    .header {
-        height: 50vh;
-    }
-}
-
-@media (max-width: 735px) {
-    .header {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        height: 60vh;
-        text-align: center;
-        padding-top: 120px;
-        gap: clamp(16px, 5vw, 32px);
-    }
-
-    .header .texto-decorativo {
-        padding: 0;
-    }
-
-    .header .cont-img {
-        position: relative;
-        top: 0;
-        width: 55%;
-        height: 100%;
-        justify-content: center;
-        align-items: center;
-        transform: translateY(-20%);
-    }
-
-    .header .cont-img img {
-        object-fit: cover;
-        max-height: 100%;
-    }
-}
-
-@media (max-width: 480px) {
-    .header {
-        height: 70vh;
-        gap: 40px;
-        padding-top: 120px;
-    }
-
-    .header .cont-img {
-        width: 80%;
-    }
-
-    .header .texto-decorativo {
-        flex-direction: column-reverse;
-        gap: .2rem;
-    }
-}
-
 /* SECTION UNO */
+
 .section-uno {
     background-color: var(--blanco-100);
 }
@@ -192,55 +138,8 @@
     margin-top: 3rem;
 }
 
-/* SECTION UNO RESPONSIVE */
-@media (max-width: 824px) {
-    .section-uno .texto {
-        text-align: center;
-        justify-content: center;
-        margin: auto;
-        font-size: clamp(2.5rem, 6vw, 4.5rem);
-    }
-
-    .section-uno .contenedor-informacion {
-        flex-direction: column;
-        align-items: center;
-        gap: .2rem;
-    }
-
-    .section-uno .contenedor-informacion .cont-img {
-        width: clamp(150px, 50vw, 300px);
-    }
-
-    .section-uno .contenedor-informacion .informacion-especifica {
-        align-items: flex-start;
-        text-align: start;
-        width: auto;
-    }
-}
-
-@media (max-width: 422px) {
-    .section-uno {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .section-uno .linea {
-        display: none;
-    }
-}
-
-@media (max-width: 384px) {
-    .subtitulo {
-        width: auto;
-    }
-
-    .section-uno .texto {
-        font-size: clamp(1.8rem, 10vw, 2.5rem);
-    }
-}
-
 /* SECTION DOS */
+
 .section-dos {
     background:
         linear-gradient(var(--blanco-100) 50%, transparent 50%),
@@ -329,88 +228,8 @@
     justify-content: center;
 }
 
-/* SECTION DOS RESPONSIVE */
-@media (max-width: 1250px) {
-    .section-dos .contenedor-informacion .cont-img {
-        width: clamp(320px, 55vw, 850px);
-    }
-
-    .section-dos .contenedor-informacion .informacion {
-        bottom: 40px;
-    }
-}
-
-@media (max-width: 1000px) {
-    .section-dos .contenedor-informacion .informacion {
-        gap: 60px;
-    }
-}
-
-@media (max-width: 785px) {
-    .section-dos {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        height: auto;
-        overflow: hidden;
-    }
-
-    .section-dos .subtitulo .texto {
-        font-size: clamp(1.5rem, 6vw, 2.2rem);
-        text-align: center;
-    }
-
-    .section-dos .contenedor-informacion .cont-img {
-        width: clamp(300px, 85vw, 600px);
-    }
-
-    .section-dos .contenedor-informacion {
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 3rem;
-    }
-
-    .section-dos .contenedor-informacion .informacion {
-        position: relative;
-        bottom: 0;
-        left: 0;
-        transform: none;
-        gap: 2rem;
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: center;
-        padding: 0 1rem;
-    }
-
-    .section-dos .contenedor-informacion .informacion .contenedor-izquierda,
-    .section-dos .contenedor-informacion .informacion .contenedor-derecha {
-        min-width: 100%;
-    }
-
-    .section-dos .contenedor-informacion .informacion .contenedor-derecha {
-        align-items: center;
-        text-align: center;
-    }
-
-    .section-dos .contenedor-informacion .informacion .contenedor-izquierda p,
-    .section-dos .contenedor-informacion .informacion .contenedor-derecha p {
-        color: var(--negro-700);
-    }
-
-    .section-dos .contenedor-informacion .informacion .contenedor-derecha .icon {
-        background: rgba(15, 71, 165, 1);
-    }
-}
-
-@media (max-width: 625px) {
-    .section-dos {
-        background:
-            linear-gradient(var(--blanco-100) 70%, transparent 70%),
-            radial-gradient(57.12% 50% at 50% 50%, #1484EC 42.79%, #0F47A5 100%);
-    }
-}
-
 /* SECTION TRES */
+
 .section-tres {
     display: grid;
     grid-template-columns: .6fr 1fr;
@@ -481,13 +300,169 @@
     object-fit: cover;
 }
 
-/* SECTION TRES RESPONSIVE */
-@media (max-width: 796px) {
+/* =========================================================
+   MEDIA QUERIES UNIFICADAS (TABLETS Y CELULARES)
+   ========================================================= */
+
+/* 1. TABLETS Y PANTALLAS MEDIANAS (hasta 1024px) */
+@media (max-width: 1024px) {
+    .header {
+        height: 55vh;
+    }
+
+    .section-dos .contenedor-informacion .cont-img {
+        width: clamp(320px, 55vw, 750px);
+    }
+
+    .section-dos .contenedor-informacion .informacion {
+        bottom: 40px;
+        gap: 40px;
+    }
+}
+
+/* 2. CELULARES GRANDES Y TABLETS VERTICALES (hasta 768px) */
+@media (max-width: 768px) {
+    /* Header */
+    .header {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        height: auto;
+        min-height: 75svh;
+        text-align: center;
+        padding: 110px 1rem 0;
+        gap: 1.5rem;
+    }
+
+    .header .texto-decorativo {
+        padding: 0;
+        align-items: center;
+    }
+
+    .header .texto-decorativo .linea {
+        width: 85%;
+    }
+
+    .header .cont-img {
+        position: relative;
+        top: 0;
+        width: 65%;
+        max-width: 340px;
+        height: auto;
+        justify-content: center;
+        align-items: flex-end;
+        transform: none;
+    }
+
+    .header .cont-img img {
+        object-fit: contain;
+        max-height: 100%;
+        transform: translateY(6px);
+    }
+
+    /* Section Uno */
+    .section-uno .texto {
+        text-align: center;
+        justify-content: center;
+        margin: auto;
+        font-size: clamp(2rem, 6.5vw, 3.8rem);
+    }
+
+    .section-uno .contenedor-informacion {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .section-uno .contenedor-informacion .cont-img {
+        width: clamp(180px, 55vw, 300px);
+    }
+
+    .section-uno .contenedor-informacion .informacion-especifica {
+        align-items: flex-start;
+        text-align: start;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    /* Section Dos */
+    .section-dos {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        height: auto;
+        overflow: hidden;
+        padding-top: 3rem;
+        background:
+            linear-gradient(var(--blanco-100) 75%, transparent 75%),
+            radial-gradient(57.12% 50% at 50% 50%, #1484EC 42.79%, #0F47A5 100%);
+        background-size: 100% 100%, 100% 45%;
+        background-position: top, bottom;
+    }
+
+    .section-dos .subtitulo {
+        padding: 0 1rem;
+    }
+
+    .section-dos .subtitulo .texto {
+        font-size: clamp(1.4rem, 5.8vw, 2.2rem);
+        text-align: center;
+    }
+
+    .section-dos .contenedor-informacion {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2.5rem;
+    }
+
+    .section-dos .contenedor-informacion .cont-img {
+        width: clamp(280px, 85vw, 550px);
+    }
+
+    .section-dos .contenedor-informacion .informacion {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        gap: 2rem;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        padding: 0 1rem;
+        box-sizing: border-box;
+    }
+
+    .section-dos .contenedor-informacion .informacion .contenedor-izquierda,
+    .section-dos .contenedor-informacion .informacion .contenedor-derecha {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .section-dos .contenedor-informacion .informacion .contenedor-derecha {
+        align-items: center;
+        text-align: center;
+    }
+
+    .section-dos .contenedor-informacion .informacion .contenedor-izquierda p,
+    .section-dos .contenedor-informacion .informacion .contenedor-derecha p {
+        color: var(--negro-700);
+    }
+
+    .section-dos .contenedor-informacion .informacion .contenedor-derecha .icon {
+        background: rgba(15, 71, 165, 1);
+    }
+
+    /* Section Tres */
     .section-tres {
         display: flex;
         flex-direction: column-reverse;
-        gap: 2rem;
-        padding: 5rem clamp(.8rem, 5vw, 4rem);
+        gap: 2.5rem;
+        padding: 4rem 1rem;
     }
 
     .section-tres .contenedor-izquierda {
@@ -501,6 +476,56 @@
     .section-tres .contenedor-izquierda .burbuja.dos,
     .section-tres .contenedor-izquierda .burbuja.tres {
         position: static;
-        width: 160px;
+        inset: auto;
+        margin: 0;
+        width: 155px;
+    }
+}
+
+/* 3. CELULARES CHICOS Y ESTÁNDAR (hasta 480px) */
+@media (max-width: 480px) {
+    /* Header */
+    .header {
+        min-height: 70svh;
+        gap: 1.5rem;
+        padding-top: 100px;
+    }
+
+    .header .texto-decorativo {
+        flex-direction: column-reverse;
+        gap: .3rem;
+    }
+
+    .header .texto-decorativo .titulo-principal {
+        font-size: clamp(1.45rem, 7.5vw, 2.2rem);
+        word-break: break-word;
+    }
+
+    .header .cont-img {
+        width: 82%;
+    }
+
+    /* Section Uno */
+    .section-uno {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 2.5rem;
+    }
+
+    .section-uno .linea {
+        display: none;
+    }
+
+    .section-uno .texto {
+        font-size: clamp(1.5rem, 8vw, 2.3rem);
+    }
+
+    /* Section Tres */
+    .section-tres .contenedor-izquierda .burbuja.uno,
+    .section-tres .contenedor-izquierda .burbuja.dos,
+    .section-tres .contenedor-izquierda .burbuja.tres {
+        width: clamp(135px, 42vw, 155px);
+        padding: 0.75rem;
     }
 }
