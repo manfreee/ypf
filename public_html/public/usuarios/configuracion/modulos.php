@@ -217,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
         } else {
             $stmt_check->close();
 
-            $sql_insert = "INSERT INTO modulos (numero_serie, nombre, id_usuario, estado) VALUES (?, ?, ?, ?)";
+            $sql_insert = "INSERT INTO modulos (numero_serie, nombre, id_usuario, activo) VALUES (?, ?, ?, ?)";
             $stmt = $conexion->prepare($sql_insert);
             $stmt->bind_param("ssii", $codigo, $nombre, $id_usuario, $estado_defecto);
 
@@ -258,7 +258,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['agregar-modulo'])) {
 }
 
 /* CONSULTA DE MÓDULOS REGISTRADOS DEL USUARIO (PARA MOSTRAR EN FILA) */
-$sql = "SELECT id_modulo, numero_serie, nombre, estado FROM modulos WHERE id_usuario = ? ORDER BY id_modulo ASC";
+$sql = "SELECT id_modulo, numero_serie, nombre, activo FROM modulos WHERE id_usuario = ? ORDER BY id_modulo ASC";
 $stmt = $conexion->prepare($sql);
 $stmt->bind_param("i", $id_usuario);
 $stmt->execute();
@@ -294,6 +294,10 @@ ob_end_flush();
 ?>
 
 <!-- CABECERA DE LA SECCIÓN MIS MÓDULOS -->
+<div class="contenedor-informacion oculto">
+    <iconify-icon icon="ion:chevron-back-outline" class="icon-h6 volver-atras"></iconify-icon>
+    <h5 class="negrita-swiss color-primario">Mis Módulos</h5>
+</div>
 <div class="modulos-header-bar">
     <div>
         <h5 class="media-negrita color-primario">Mis Módulos Registrados (<?= count($modulos) ?>)</h5>
@@ -327,8 +331,8 @@ ob_end_flush();
                         <h6 class="medium texto-truncado"><?= htmlspecialchars($mod['nombre']) ?></h6>
                         <span class="badge-serie">ID #<?= (int)$mod['id_modulo'] ?> · Serie: <?= htmlspecialchars($mod['numero_serie']) ?></span>
                     </div>
-                    <span class="badge-estado <?= (int)$mod['estado'] === 1 ? 'activo' : 'inactivo' ?>">
-                        <?= (int)$mod['estado'] === 1 ? 'Activo' : 'Inactivo' ?>
+                    <span class="badge-estado <?= (int)$mod['activo'] === 1 ? 'activo' : 'inactivo' ?>">
+                        <?= (int)$mod['activo'] === 1 ? 'Activo' : 'Inactivo' ?>
                     </span>
                 </div>
 

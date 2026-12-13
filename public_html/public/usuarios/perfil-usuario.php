@@ -19,6 +19,7 @@ include __DIR__ . '/../public/componentes/header.php';
 ?>
 <!-- Enlaces a las hojas de estilo CSS para el diseño del panel de usuario y formularios -->
 <link rel="stylesheet" href="<?= $base ?>/css/configuracion.css">
+<link rel="stylesheet" href="<?= $base ?>/css/mis-pedidos.css">
 <link rel="stylesheet" href="<?= $base ?>/css/autenticacion.css">
 
 <main>

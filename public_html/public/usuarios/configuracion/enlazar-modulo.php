@@ -27,13 +27,13 @@ $id_usuario = (int)$_SESSION['id_usuario'];
 if (isset($_POST['agregar_modulo'])) {
     $modulo = trim($_POST['modulo'] ?? '');
     $numero_serie = trim($_POST['numero_serie'] ?? '');
-    $estado_defecto = 'activo'; // Campo 'estado' es NOT NULL en la tabla modulos
+    $estado_defecto = 1; // Campo 'activo' es tinyint (1 = activo, 0 = inactivo)
 
     // Validar el formato del código usando expresión regular: 2 vocales, 3 números y 1 consonante
     if (preg_match('/^[AEIOUaeiou]{2}[0-9]{3}[BCDFGHJKLMNÑPQRSTVWXYZbcdfghjklmnñpqrstvwxyz]{1}$/', $numero_serie)) {
         
-        $stmt = $conexion->prepare("INSERT INTO modulos (nombre, numero_serie, id_usuario, estado) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssis", $modulo, $numero_serie, $id_usuario, $estado_defecto);
+        $stmt = $conexion->prepare("INSERT INTO modulos (nombre, numero_serie, id_usuario, activo) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("ssii", $modulo, $numero_serie, $id_usuario, $estado_defecto);
 
         // Ejecuta la inserción y retroalimenta al usuario
         if ($stmt->execute()) {
@@ -102,7 +102,7 @@ if (isset($_POST['desvincular'])) {
 <?php
 /* --- MOSTRAR MODULOS DEL USUARIO --- */
 
-$stmt = $conexion->prepare("SELECT id_modulo, nombre, numero_serie, estado FROM modulos WHERE id_usuario = ?");
+$stmt = $conexion->prepare("SELECT id_modulo, nombre, numero_serie, activo FROM modulos WHERE id_usuario = ?");
 $stmt->bind_param("i", $id_usuario);
 $stmt->execute();
 $result = $stmt->get_result();

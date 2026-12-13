@@ -324,9 +324,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Carga la sección por defecto (solo desktop) (intacto)
     if (!esMobile()) {
-        fetch(`${BASE_URL}/public/usuarios/configuracion-eleccion.php?opcion=cuenta`)
+        // Manejo de clics en el menú lateral
+        contenedorConfiguracion.addEventListener("click", (e) => {
+        const item = e.target.closest(".eleccion-configuracion");
+        if (!item) return;
+
+        const opcion = item.dataset.configId;
+        if (!opcion) return;
+
+        document.querySelectorAll(".eleccion-configuracion").forEach(el =>
+            el.classList.remove("seleccionado")
+        );
+        item.classList.add("seleccionado");
+
+        seccionEspecifica.innerHTML = `<p class="pequenio color-gris">Cargando...</p>`;
+
+        fetch(`${BASE_URL}/public/usuarios/configuracion-eleccion.php?opcion=${encodeURIComponent(opcion)}`)
             .then(r => r.text())
-            .then(html => seccionEspecifica.innerHTML = html)
-            .catch(console.error);
+            .then(html => {
+                seccionEspecifica.innerHTML = html;
+
+                if (opcion === "modulos") {
+                    inicializarVistaModulos();
+                }
+
+                if (esMobile()) {
+                    seccionEspecifica.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                }
+            })
+            .catch(err => {
+                seccionEspecifica.innerHTML = `<p class="error">Error al cargar la sección.</p>`;
+                console.error(err);
+            });
+    });
+
+    // Cargar la sección "cuenta" por defecto en computadora y en teléfono
+    fetch(`${BASE_URL}/public/usuarios/configuracion-eleccion.php?opcion=cuenta`)
+        .then(r => r.text())
+        .then(html => seccionEspecifica.innerHTML = html)
+        .catch(console.error);
     }
 });

@@ -1,93 +1,266 @@
 /*
- * Proposito: listado, encabezados y detalle visual de los pedidos.
+ * Proposito: listado, encabezados y detalle visual moderno de los pedidos.
  * Archivo que edita: public/usuarios/configuracion/mis-pedidos.php.
  */
-main { /* Inicia los estilos del selector 'main'. */
-    padding: 1rem 2rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    min-height: 100vh; /* Define la propiedad CSS 'min-height' con el valor indicado. */
-    margin-bottom: 10rem; /* Define la propiedad CSS 'margin-bottom' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
 
-.contenedor-pedidos { /* Inicia los estilos del selector '.contenedor-pedidos'. */
-    display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-    grid-template-columns: 1fr; /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
-    gap: 24px; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+/* Quitar saltos de línea (<br>) o márgenes fantasmas arriba y entre pedidos */
+.seccion-configuracion-especifica br,
+.contenedor-pedidos br {
+    display: none !important;
+}
 
-.contenedor-pedidos .pedido-especifico { /* Inicia los estilos del selector '.contenedor-pedidos .pedido-especifico'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 10px; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+.contenedor-pedidos {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
 
-.contenedor-pedidos .pedido-especifico .header-pedido { /* Inicia los estilos del selector '.contenedor-pedidos .pedido-especifico .header-pedido'. */
-    width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    background-color: var(--primario-50); /* Define la propiedad CSS 'background-color' con el valor indicado. */
-    height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 5px; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    /* padding: 10px 0; */
-    border-radius: 10px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+/* =========================================================================
+   TARJETA PRINCIPAL DE CADA PEDIDO
+   ========================================================================= */
+
+.contenedor-pedidos .pedido-especifico {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contenedor-pedidos .pedido-especifico:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 74, 173, 0.1);
+    border-color: #94a3b8;
+}
+
+/* =========================================================================
+   ENCABEZADO DEL PEDIDO (Oculto si está vacío para no dejar hueco blanco)
+   ========================================================================= */
+
+.contenedor-pedidos .pedido-especifico .header-pedido {
+    display: none;
+}
+
+/* =========================================================================
+   CUERPO DEL PEDIDO: LISTA DE PRODUCTOS Y TOTAL
+   ========================================================================= */
+
+.pedido-especifico .detalle-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border: none;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+}
+
+.pedido-especifico .detalle-pedido h6 {
+    margin: 0 0 0.2rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: var(--azul, #004aad);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Encabezados de columna (Producto | Cantidad | Precio | Servicio) */
+.pedido-especifico .detalle-pedido .tipo {
+    display: grid;
+    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 1rem;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.pedido-especifico .detalle-pedido .tipo p {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+}
+
+/* Lista de ítems del pedido */
+.pedido-especifico .detalle-pedido .producto-detalle {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+/* Cada ítem presentado como una mini-tarjeta limpia */
+.pedido-especifico .detalle-pedido .producto-detalle li {
+    display: grid;
+    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pedido-especifico .detalle-pedido .producto-detalle li:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.pedido-especifico .detalle-pedido .producto-detalle li p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #1e293b;
+}
+
+/* Nombre del producto (1ra columna) */
+.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(1) {
+    font-weight: 700;
+    color: #0f172a;
+    text-transform: capitalize;
+}
+
+/* Precio (3ra columna) */
+.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(3) {
+    font-weight: 700;
+    color: var(--azul, #004aad);
+}
+
+/* Servicio estilo badge/píldora (4ta columna) */
+.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(4) {
+    justify-self: start;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Fila final del Total (último <li>) destacada en azul */
+.pedido-especifico .detalle-pedido .producto-detalle li:last-child {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    margin-top: 0.15rem;
+}
+
+.pedido-especifico .detalle-pedido .producto-detalle li:last-child p,
+.pedido-especifico .detalle-pedido .producto-detalle li:last-child > * {
+    color: var(--azul, #004aad) !important;
+    font-weight: 800 !important;
+    font-size: 0.98rem !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* =========================================================================
+   RESPONSIVE PARA TELÉFONOS (<= 768px)
+   ========================================================================= */
+
+@media (max-width: 768px) {
+    .pedido-especifico .detalle-pedido {
+        padding: 0.9rem;
+    }
+
+    .pedido-especifico .detalle-pedido .tipo {
+        display: none;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(1) {
+        grid-column: 1 / -1;
+        font-size: 0.96rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(2)::before {
+        content: "Cantidad: ";
+        font-weight: 500;
+        color: #64748b;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(3) {
+        text-align: right;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(4) {
+        grid-column: 1 / -1;
+        margin-top: 0.15rem;
+    }
+
+    .pedido-especifico .detalle-pedido .producto-detalle li:last-child {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
 
 
-.contenedor-pedidos .pedido-especifico .header-pedido h5 { /* Inicia los estilos del selector '.contenedor-pedidos .pedido-especifico .header-pedido h5'. */
-    padding: 10px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-bottom: .5px solid var(--blanco-50); /* Define la propiedad CSS 'border-bottom' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+/* =========================================================================
+   ELIMINAR ESPACIOS GRANDES ARRIBA, ENTRE PEDIDOS Y ABAJO
+   ========================================================================= */
 
-.pedido-especifico .header-pedido .contenedor-informacion { /* Inicia los estilos del selector '.pedido-especifico .header-pedido .contenedor-informacion'. */
-    display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-    padding: 10px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    grid-template-columns: repeat(3, 1fr); /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+/* 1. Quitar la altura mínima (100vh) y el margen inferior (10rem) del contenedor */
+.seccion-configuracion-especifica,
+.seccion-configuracion-especifica main,
+.contenedor-pedidos {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    overflow: visible !important;
+}
 
-.pedido-especifico .detalle-pedido { /* Inicia los estilos del selector '.pedido-especifico .detalle-pedido'. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
-    border: .5px solid var(--negro-700); /* Define la propiedad CSS 'border' con el valor indicado. */
-    padding: 10px 5px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    border-radius: 5px; /* Define la propiedad CSS 'border-radius' con el valor indicado. */
+/* 2. Eliminar saltos de línea (<br>) o bloques vacíos que generan huecos */
+.seccion-configuracion-especifica br,
+.contenedor-pedidos br,
+.contenedor-pedidos .pedido-especifico .header-pedido {
+    display: none !important;
+}
 
-} /* Cierra el bloque de reglas CSS actual. */
+/* 3. Reducir la separación entre pedido y pedido */
+.contenedor-pedidos {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.9rem !important;
+}
 
-.pedido-especifico .detalle-pedido .producto-detalle { /* Inicia los estilos del selector '.pedido-especifico .detalle-pedido .producto-detalle'. */
-    list-style: none; /* Define la propiedad CSS 'list-style' con el valor indicado. */
-    display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */
-    flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
-    gap: 8px; /* Define la propiedad CSS 'gap' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
+.contenedor-pedidos .pedido-especifico {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
 
-.pedido-especifico .detalle-pedido h6 { /* Inicia los estilos del selector '.pedido-especifico .detalle-pedido h6'. */
-    padding-bottom: 5px; /* Define la propiedad CSS 'padding-bottom' con el valor indicado. */
-    border-bottom: .5px solid var(--negro-700); /* Define la propiedad CSS 'border-bottom' con el valor indicado. */
-} /* Cierra el bloque de reglas CSS actual. */
-
-.pedido-especifico .detalle-pedido .tipo, /* Continua la definicion de estilos CSS. */
-.pedido-especifico .detalle-pedido .producto-detalle li { /* Inicia los estilos del selector '.pedido-especifico .detalle-pedido .producto-detalle li'. */
-    display: grid; /* Define la propiedad CSS 'display' con el valor indicado. */
-    grid-template-columns: 1fr .3fr .8fr .6fr; /* Define la propiedad CSS 'grid-template-columns' con el valor indicado. */
-    align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-    padding: 10px; /* Define la propiedad CSS 'padding' con el valor indicado. */
-
-} /* Cierra el bloque de reglas CSS actual. */
-
-@media (max-width: 750px) { /* Inicia los estilos del selector '@media (max-width: 750px)'. */
-    main { /* Inicia los estilos del selector 'main'. */
-        padding: 1rem .5rem; /* Define la propiedad CSS 'padding' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    .pedido-especifico .header-pedido .contenedor-informacion .informacion-item p { /* Inicia los estilos del selector '.pedido-especifico .header-pedido .contenedor-informacion .informacion-item p'. */
-        font-size: clamp(0.75rem, 1.5vw, 0.875rem); /* Define la propiedad CSS 'font-size' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-
-    .tipo p, /* Continua la definicion de estilos CSS. */
-    .producto-detalle p { /* Inicia los estilos del selector '.producto-detalle p'. */
-        font-size: clamp(0.625rem, 1vw, 0.75rem); /* Define la propiedad CSS 'font-size' con el valor indicado. */
-    } /* Cierra el bloque de reglas CSS actual. */
-} /* Cierra el bloque de reglas CSS actual. */
+.pedido-especifico .detalle-pedido {
+    margin: 0 !important;
+    padding: 0.9rem 1.15rem !important;
+    gap: 0.55rem !important;
+}
