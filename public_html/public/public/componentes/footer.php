@@ -6,7 +6,7 @@
     <div class="contenedor-informacion-footer">
         <div class="contenedor-media">
             <a class="logo" href="<?= $base ?>/index.php">
-                <img src="<?= $base ?>/css/recursos/img/logo-footer-blanco.png" alt="logo NecoTracking">
+                <img src="<?= $base ?>/css/recursos/img/logo-footer-blanco.png?v=2" alt="logo NecoTracking">
             </a>
             <div class="contenedor-informacion">
                 <p><b class="color-blanco">Navegación rapida</b></p>

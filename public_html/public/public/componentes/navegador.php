@@ -14,7 +14,7 @@ $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/
         </iconify-icon>
 
         <a href="<?= $base ?>/index.php" class="imagen-logo-link">
-            <img src="<?= $base ?>/css/recursos/img/logo-navbar.png?v=2" alt="NecoTracking">
+            <img src="<?= $base ?>/css/recursos/logo/Navbar.png?v=3" alt="NecoTracking">
         </a>
 
         <?php if ($sesion_activa): ?>
