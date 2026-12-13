@@ -43,7 +43,7 @@ body:has(> footer.footer) > footer.footer {
     align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
     justify-content: center; /* Define la propiedad CSS 'justify-content' con el valor indicado. */
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
-    max-width: 14rem; /* Define la propiedad CSS 'max-width' con el valor indicado. */
+    max-width: 12rem; /* Define la propiedad CSS 'max-width' con el valor indicado. */
     height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
 
@@ -163,7 +163,7 @@ body:has(> footer.footer) > footer.footer {
     .contenedor-informacion-footer .logo {
         grid-column: 1 / -1;
         justify-self: center;
-        width: clamp(7rem, 32vw, 9rem);
+        width: clamp(6rem, 28vw, 8rem);
         max-width: 100%;
     }
 

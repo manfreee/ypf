@@ -8,7 +8,7 @@
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="<?= $base ?>/css/general.css">
     <title>NecoTracking</title>
-    <link rel="icon" type="image/x-icon" href="<?= $base ?>/css/recursos/logo/favicon-nt.png">
+    <link rel="icon" type="image/x-icon" href="<?= $base ?>/css/recursos/logo/icono-NTE.png">
 </head>
 
 <body>
