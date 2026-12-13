@@ -12,6 +12,19 @@
     height: clamp(3rem, 8vw, 4rem); /* Define la propiedad CSS 'height' con el valor indicado. */
 } /* Cierra el bloque de reglas CSS actual. */
 
+.navegador .imagen-logo-link {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+.navegador .imagen-logo-link img {
+    display: block;
+    width: clamp(7rem, 14vw, 11rem);
+    max-width: 100%;
+    height: auto;
+}
+
 .navegador .menu-nav { /* Inicia los estilos del selector '.navegador .menu-nav'. */
     flex: 1; /* Define la propiedad CSS 'flex' con el valor indicado. */
     display: flex; /* Define la propiedad CSS 'display' con el valor indicado. */

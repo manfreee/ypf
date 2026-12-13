@@ -5,7 +5,7 @@ $sesion_activa = $sesion_activa ?? false;
 // Detecta si estás en XAMPP (/ypf/public_html) o en el hosting real
 $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
 ?>
-<link rel="stylesheet" href="<?= $base ?>/css/navegador.css">
+<link rel="stylesheet" href="<?= $base ?>/css/navegador.css?v=2">
 <header class="navegador cont">
     <!-- <a href="<?= $base ?>/public/public/funciones/cerrar-sesion.php" class="color-blanco">Cerrar sesion - testeo</a> -->
     <div class="cont-menu-responsive">
@@ -14,7 +14,7 @@ $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/
         </iconify-icon>
 
         <a href="<?= $base ?>/index.php" class="imagen-logo-link">
-            <p><b class="nulshock color-blanco">NecoTracking</b></p>
+            <img src="<?= $base ?>/css/recursos/img/logo-header.png" alt="NecoTracking">
         </a>
 
         <?php if ($sesion_activa): ?>

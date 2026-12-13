@@ -1,12 +1,12 @@
 <?php 
     $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : ''; 
 ?>
-<link rel="stylesheet" href="<?= $base ?>/css/footer.css">
+<link rel="stylesheet" href="<?= $base ?>/css/footer.css?v=2">
 <footer class="footer">
     <div class="contenedor-informacion-footer">
         <div class="contenedor-media">
             <a class="logo" href="<?= $base ?>/index.php">
-                <img src="<?= $base ?>/css/recursos/img/Logo-necotracking.png" alt="logo">
+                <img src="<?= $base ?>/css/recursos/img/logo-footer-principal.png" alt="logo NecoTracking">
             </a>
             <div class="contenedor-informacion">
                 <p><b class="color-blanco">Navegación rapida</b></p>

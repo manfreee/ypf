@@ -2,6 +2,17 @@
  * Proposito: estructura, colores y responsive del pie de pagina compartido.
  * Archivo que edita: public/public/componentes/footer.php.
  */
+body:has(> footer.footer) {
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body:has(> footer.footer) > footer.footer {
+    margin-top: auto;
+}
+
 .footer { /* Inicia los estilos del selector '.footer'. */
     width: 100%; /* Define la propiedad CSS 'width' con el valor indicado. */
     height: auto; /* Define la propiedad CSS 'height' con el valor indicado. */
@@ -132,7 +143,48 @@
     .contenedor-informacion-footer .contenedor-media { /* Inicia los estilos del selector '.contenedor-informacion-footer .contenedor-media'. */
         flex-direction: column; /* Define la propiedad CSS 'flex-direction' con el valor indicado. */
         align-items: center; /* Define la propiedad CSS 'align-items' con el valor indicado. */
-        gap: 1rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
+        gap: 1.5rem; /* Define la propiedad CSS 'gap' con el valor indicado. */
         text-align: center; /* Define la propiedad CSS 'text-align' con el valor indicado. */
     } /* Cierra el bloque de reglas CSS actual. */
 } /* Cierra el bloque de reglas CSS actual. */
+
+@media (max-width:700px) {
+    .footer {
+        padding: 1rem;
+    }
+
+    .contenedor-informacion-footer .contenedor-media {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 4rem;
+    }
+
+    .contenedor-informacion-footer .logo {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: clamp(7rem, 32vw, 9rem);
+        max-width: 100%;
+    }
+
+    .contenedor-media .contenedor-informacion {
+        grid-column: 1;
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contenedor-media .contenedor-informacion:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer .contacto li {
+        justify-content: center;
+    }
+
+    .footer .copy {
+        text-align: center;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+}
