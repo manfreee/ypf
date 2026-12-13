@@ -1,266 +1,233 @@
-/*
- * Proposito: listado, encabezados y detalle visual moderno de los pedidos.
- * Archivo que edita: public/usuarios/configuracion/mis-pedidos.php.
- */
-
-/* Quitar saltos de línea (<br>) o márgenes fantasmas arriba y entre pedidos */
-.seccion-configuracion-especifica br,
-.contenedor-pedidos br {
-    display: none !important;
-}
-
-.contenedor-pedidos {
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-}
-
 /* =========================================================================
-   TARJETA PRINCIPAL DE CADA PEDIDO
+   ESTILOS MODERNOS DE MIS PEDIDOS (SIN HUECOS EN BLANCO)
    ========================================================================= */
 
-.contenedor-pedidos .pedido-especifico {
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    margin: 0;
-    padding: 0;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Contenedor principal de pedidos (reemplaza la altura fija de 450px) */
+.seccion-configuracion-especifica .contenedor-modulos {
+    max-height: none !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
 }
 
-.contenedor-pedidos .pedido-especifico:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 74, 173, 0.1);
-    border-color: #94a3b8;
+/* Tarjeta de cada pedido (anula el estilo de .modulo de configuracion.css) */
+.contenedor-modulos .modulo.pedido-especifico {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    cursor: default !important;
 }
 
-/* =========================================================================
-   ENCABEZADO DEL PEDIDO (Oculto si está vacío para no dejar hueco blanco)
-   ========================================================================= */
-
-.contenedor-pedidos .pedido-especifico .header-pedido {
-    display: none;
+/* 1. Barra superior: "Pedido #X" en azul NECOTRACKING */
+.modulo.pedido-especifico .cont-superior.header-pedido {
+    width: 100% !important;
+    background: var(--azul, #004aad) !important;
+    padding: 0.75rem 1.25rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
 }
 
-/* =========================================================================
-   CUERPO DEL PEDIDO: LISTA DE PRODUCTOS Y TOTAL
-   ========================================================================= */
-
-.pedido-especifico .detalle-pedido {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    border: none;
-    margin: 0;
-    padding: 1rem 1.25rem;
-    background: #ffffff;
+.modulo.pedido-especifico .cont-superior.header-pedido h6 {
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
 }
 
-.pedido-especifico .detalle-pedido h6 {
-    margin: 0 0 0.2rem 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid #e2e8f0;
-    color: var(--azul, #004aad);
-    font-size: 1rem;
-    font-weight: 700;
+/* 2. Barra de información: Fecha, Total y Estado (que antes salía blanca) */
+.modulo.pedido-especifico .cont-datos-sensores.contenedor-informacion {
+    width: 100% !important;
+    background: #eff6ff !important;
+    border-bottom: 1px solid #dbeafe !important;
+    padding: 0.75rem 1.25rem !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.75rem !important;
 }
 
-/* Encabezados de columna (Producto | Cantidad | Precio | Servicio) */
-.pedido-especifico .detalle-pedido .tipo {
-    display: grid;
-    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 1rem;
-    background: #f1f5f9;
-    border-radius: 8px;
+.modulo.pedido-especifico .informacion-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.15rem !important;
+    padding: 0 !important;
 }
 
-.pedido-especifico .detalle-pedido .tipo p {
-    margin: 0;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #64748b;
+/* Etiquetas ("Fecha", "Total", "Estado") */
+.modulo.pedido-especifico .informacion-item p:first-child {
+    color: #64748b !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    margin: 0 !important;
 }
 
-/* Lista de ítems del pedido */
-.pedido-especifico .detalle-pedido .producto-detalle {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+/* Valores ("13/12/2026", "$50.000,00", "Completado") */
+.modulo.pedido-especifico .informacion-item p:last-child {
+    color: #0f172a !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
 }
 
-/* Cada ítem presentado como una mini-tarjeta limpia */
-.pedido-especifico .detalle-pedido .producto-detalle li {
-    display: grid;
-    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.8rem 1rem;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    transition: background 0.2s ease, border-color 0.2s ease;
+/* 3. Detalle de productos */
+.modulo.pedido-especifico .detalle-pedido {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.65rem !important;
+    padding: 1rem 1.25rem !important;
+    margin: 0 !important;
+    border: none !important;
+    background: #ffffff !important;
 }
 
-.pedido-especifico .detalle-pedido .producto-detalle li:hover {
-    background: #eff6ff;
-    border-color: #bfdbfe;
+.modulo.pedido-especifico .detalle-pedido h6 {
+    color: var(--azul, #004aad) !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    padding-bottom: 0.45rem !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
 }
 
-.pedido-especifico .detalle-pedido .producto-detalle li p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: #1e293b;
+.modulo.pedido-especifico .detalle-pedido .tipo {
+    display: grid !important;
+    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    padding: 0.45rem 0.9rem !important;
+    background: #f1f5f9 !important;
+    border-radius: 8px !important;
 }
 
-/* Nombre del producto (1ra columna) */
-.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(1) {
-    font-weight: 700;
-    color: #0f172a;
+.modulo.pedido-especifico .detalle-pedido .tipo p {
+    margin: 0 !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #64748b !important;
+}
+
+.modulo.pedido-especifico .detalle-pedido .producto-detalle {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+}
+
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li {
+    display: grid !important;
+    grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    padding: 0.75rem 0.9rem !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+}
+
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li p {
+    margin: 0 !important;
+    font-size: 0.9rem !important;
+    color: #1e293b !important;
+}
+
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(1) {
+    font-weight: 700 !important;
+    color: #0f172a !important;
     text-transform: capitalize;
 }
 
-/* Precio (3ra columna) */
-.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(3) {
-    font-weight: 700;
-    color: var(--azul, #004aad);
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(3) {
+    font-weight: 700 !important;
+    color: var(--azul, #004aad) !important;
 }
 
-/* Servicio estilo badge/píldora (4ta columna) */
-.pedido-especifico .detalle-pedido .producto-detalle li > *:nth-child(4) {
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(4) {
     justify-self: start;
-    background: #e2e8f0;
-    color: #334155;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    background: #e2e8f0 !important;
+    color: #334155 !important;
+    padding: 0.22rem 0.65rem !important;
+    border-radius: 999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
 }
 
-/* Fila final del Total (último <li>) destacada en azul */
-.pedido-especifico .detalle-pedido .producto-detalle li:last-child {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    margin-top: 0.15rem;
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li.total {
+    background: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
 }
 
-.pedido-especifico .detalle-pedido .producto-detalle li:last-child p,
-.pedido-especifico .detalle-pedido .producto-detalle li:last-child > * {
+.modulo.pedido-especifico .detalle-pedido .producto-detalle li.total p {
     color: var(--azul, #004aad) !important;
     font-weight: 800 !important;
-    font-size: 0.98rem !important;
-    background: transparent !important;
-    padding: 0 !important;
+    font-size: 0.96rem !important;
 }
 
 /* =========================================================================
-   RESPONSIVE PARA TELÉFONOS (<= 768px)
+   RESPONSIVE TELÉFONOS (<= 768px)
    ========================================================================= */
 
 @media (max-width: 768px) {
-    .pedido-especifico .detalle-pedido {
-        padding: 0.9rem;
+    .modulo.pedido-especifico .cont-datos-sensores.contenedor-informacion {
+        grid-template-columns: 1fr 1fr !important;
+        padding: 0.75rem 1rem !important;
     }
 
-    .pedido-especifico .detalle-pedido .tipo {
-        display: none;
+    .modulo.pedido-especifico .detalle-pedido {
+        padding: 0.85rem !important;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li {
-        grid-template-columns: 1fr 1fr;
-        gap: 0.5rem;
-        padding: 0.8rem;
+    .modulo.pedido-especifico .detalle-pedido .tipo {
+        display: none !important;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(1) {
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.45rem !important;
+    }
+
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(1) {
         grid-column: 1 / -1;
-        font-size: 0.96rem;
-        padding-bottom: 0.35rem;
-        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.35rem !important;
+        border-bottom: 1px solid #e2e8f0 !important;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(2)::before {
-        content: "Cantidad: ";
-        font-weight: 500;
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(2)::before {
+        content: "Cant: ";
         color: #64748b;
+        font-weight: 500;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(3) {
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(3) {
         text-align: right;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li:not(:last-child) > *:nth-child(4) {
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li:not(.total) p:nth-child(4) {
         grid-column: 1 / -1;
-        margin-top: 0.15rem;
     }
 
-    .pedido-especifico .detalle-pedido .producto-detalle li:last-child {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+    .modulo.pedido-especifico .detalle-pedido .producto-detalle li.total {
+        display: flex !important;
+        justify-content: space-between !important;
     }
-}
-
-
-/* =========================================================================
-   ELIMINAR ESPACIOS GRANDES ARRIBA, ENTRE PEDIDOS Y ABAJO
-   ========================================================================= */
-
-/* 1. Quitar la altura mínima (100vh) y el margen inferior (10rem) del contenedor */
-.seccion-configuracion-especifica,
-.seccion-configuracion-especifica main,
-.contenedor-pedidos {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 0.75rem !important;
-    padding-bottom: 0.75rem !important;
-    overflow: visible !important;
-}
-
-/* 2. Eliminar saltos de línea (<br>) o bloques vacíos que generan huecos */
-.seccion-configuracion-especifica br,
-.contenedor-pedidos br,
-.contenedor-pedidos .pedido-especifico .header-pedido {
-    display: none !important;
-}
-
-/* 3. Reducir la separación entre pedido y pedido */
-.contenedor-pedidos {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0.9rem !important;
-}
-
-.contenedor-pedidos .pedido-especifico {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-}
-
-.pedido-especifico .detalle-pedido {
-    margin: 0 !important;
-    padding: 0.9rem 1.15rem !important;
-    gap: 0.55rem !important;
 }
