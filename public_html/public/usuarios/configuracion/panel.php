@@ -1,8 +1,8 @@
 <?php
 /*Este script es el componente de configuración y gestión individual de un módulo. Se encarga de determinar qué módulo se va a gestionar (a través de la URL GET, la sesión o consultando el primero disponible en la base de datos) y verifica estrictamente que pertenezca al usuario en sesión. Muestra la información básica (número de serie y nombre), despliega un modal emergente para la edición del nombre mediante peticiones POST y ofrece la opción de eliminar el módulo previa confirmación con JavaScript.*/
 // Incluye dependencias necesarias para la base de datos, sesiones y funciones helpers
-require_once __DIR__ . '/../../../../conexion.php';
-require_once __DIR__ . '/../../funciones/session.php';
+require_once __DIR__ . '/../../../conexion.php';
+require_once __DIR__ . '/../../public/funciones/session.php';
 require_once __DIR__ . '/../funciones/modulo-funciones.php';
 
 $base = (strpos($_SERVER['SCRIPT_NAME'], '/ypf/public_html') !== false) ? '/ypf/public_html' : '';
@@ -12,7 +12,7 @@ echo '<link rel="stylesheet" href="' . $base . '/css/modal.css">';
 
 // Verifica que exista una sesión activa; si no, redirige al inicio de sesión
 if (!isset($_SESSION['id_usuario'])) {
-    header('Location: ' . $base . '/public/iniciar-sesion.php');
+    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
     exit();
 }
 
