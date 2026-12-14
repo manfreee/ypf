@@ -14,6 +14,13 @@ if (!isset($_SESSION['id_usuario'])) {
     exit();
 }
 
+// Detectar qué pestaña viene por URL (por defecto 'cuenta')
+$seccion_activa = $_GET['seccion'] ?? 'cuenta';
+$secciones_validas = ['cuenta', 'modulos', 'pedidos'];
+if (!in_array($seccion_activa, $secciones_validas)) {
+    $seccion_activa = 'cuenta';
+}
+
 // Incluye el encabezado global de la aplicación web
 include __DIR__ . '/../public/componentes/header.php';
 ?>
@@ -28,18 +35,18 @@ include __DIR__ . '/../public/componentes/header.php';
         <!-- Menú lateral / Pestañas de navegación de opciones del usuario -->
         <div class="borde-redondeado shadow seccion-configuracion-eleccion usuario">
             
-            <!-- Opción: Configuración de la cuenta (Seleccionada por defecto) -->
-            <div class="eleccion-configuracion seleccionado" data-config-id="cuenta">
+            <!-- Opción: Configuración de la cuenta -->
+            <div class="eleccion-configuracion <?= $seccion_activa === 'cuenta' ? 'seleccionado' : '' ?>" data-config-id="cuenta">
                 <a class="pequenio light">Configuracion de la Cuenta</a>
             </div>
             
             <!-- Opción: Mis Módulos -->
-            <div class="eleccion-configuracion" data-config-id="modulos">
+            <div class="eleccion-configuracion <?= $seccion_activa === 'modulos' ? 'seleccionado' : '' ?>" data-config-id="modulos">
                 <a class="pequenio light">Mis Modulos</a>
             </div>
             
             <!-- Opción: Mis pedidos -->
-            <div class="eleccion-configuracion" data-config-id="pedidos">
+            <div class="eleccion-configuracion <?= $seccion_activa === 'pedidos' ? 'seleccionado' : '' ?>" data-config-id="pedidos">
                 <a class="pequenio light">Mis pedidos</a>
             </div>
             
@@ -62,6 +69,17 @@ include __DIR__ . '/../public/componentes/header.php';
 <script src="<?= $base ?>/js/configuracion.js"></script>
 <script src="<?= $base ?>/js/mostrar-flotante.js"></script>
 <script src="<?= $base ?>/js/modificar.js"></script>
+
+<?php if ($seccion_activa !== 'cuenta'): ?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const pestanaObjetivo = document.querySelector('.eleccion-configuracion[data-config-id="<?= $seccion_activa ?>"]');
+    if (pestanaObjetivo) {
+        pestanaObjetivo.click();
+    }
+});
+</script>
+<?php endif; ?>
 
 <!-- Carga del componente de pie de página global -->
 <?php include __DIR__ . '/../public/componentes/footer.php'; ?>
