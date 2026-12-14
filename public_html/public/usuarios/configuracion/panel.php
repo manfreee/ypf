@@ -12,7 +12,7 @@ echo '<link rel="stylesheet" href="' . $base . '/css/modal.css">';
 
 // Verifica que exista una sesión activa; si no, redirige al inicio de sesión
 if (!isset($_SESSION['id_usuario'])) {
-    header('Location: ' . $base . '/public/public/iniciar-sesion.php');
+    header('Location: ' . $base . '/public/iniciar-sesion.php');
     exit();
 }
 
@@ -44,7 +44,7 @@ else {
         $_SESSION['id_modulo_actual'] = $id_modulo; // Guardar en sesión
     } else {
         // Alerta al usuario si no posee ningún módulo configurado
-        echo '<div class="alerta error">No tienes módulos configurados. <a href="' . $base . '/public/public/usuarios/configuracion/modulos.php">Agregar un módulo</a></div>';
+        echo '<div class="alerta error">No tienes módulos configurados. <a href="' . $base . '/public/usuarios/configuracion/modulos.php">Agregar un módulo</a></div>';
         $stmt->close();
         exit();
     }
@@ -107,7 +107,7 @@ $stmt->close();
         </div>
         <div class="modal-cuerpo">
             <!-- Formulario de actualización que envía los datos al controlador externo -->
-            <form id="formEditarModulo" class="form-cuerpo-modificar" method="POST" action="<?= $base ?>/public/public/usuarios/funciones/actualizar-modulo.php">
+            <form id="formEditarModulo" class="form-cuerpo-modificar" method="POST" action="<?= $base ?>/public/usuarios/funciones/actualizar-modulo.php">
                 <input type="hidden" name="tipo" value="modulo">
                 <input type="hidden" name="id_modulo" value="<?php echo (int)$id_modulo; ?>">
 
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btnEliminar.addEventListener('click', function(e) {
             e.stopPropagation();
             if (confirm('¿Estás seguro de que deseas eliminar este módulo? Esta acción no se puede deshacer.')) {
-                window.location.href = '<?= $base ?>/public/public/usuarios/funciones/eliminar-modulo.php?id_modulo=<?php echo (int)$id_modulo; ?>';
+                window.location.href = '<?= $base ?>/public/usuarios/funciones/eliminar-modulo.php?id_modulo=<?php echo (int)$id_modulo; ?>';
             }
         });
     }
