@@ -1170,4 +1170,29 @@ footer {
         white-space: nowrap;
     }
 }
+/* =========================================================================
+   ARREGLO Z-INDEX: QUE EL MENÚ NO QUEDE ILUMINADO NI TAPE #modalAgregarModulo
+   ========================================================================= */
 
+/* Eleva .seccion-configuracion-especifica por encima del menú (.seccion-configuracion-eleccion)
+   tanto en computadora como en móvil mientras #modalAgregarModulo esté abierto */
+.configuracion .seccion-configuracion-especifica:has(#modalAgregarModulo:not(.oculto)),
+.configuracion .seccion-configuracion-especifica:has(#modalAgregarModulo[style*="flex"]),
+.configuracion .seccion-configuracion-especifica.usuario:has(#modalAgregarModulo:not(.oculto)),
+.configuracion .seccion-configuracion-especifica.usuario:has(#modalAgregarModulo[style*="flex"]) {
+    z-index: 10000 !important;
+}
+
+#modalAgregarModulo {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+}
+
+#modalAgregarModulo .flotante {
+    position: relative !important;
+    z-index: 100000 !important;
+    width: min(92vw, 440px) !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+}
